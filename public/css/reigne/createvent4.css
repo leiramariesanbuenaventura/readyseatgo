@@ -1,0 +1,391 @@
+/*--------------------------------------------------*/
+/* FONTS                                            */
+/*--------------------------------------------------*/
+
+/* Extra Bold Font */
+@font-face {
+    font-family: metropolis-extrabold;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.extra-bold.otf') format('truetype');
+    font-weight: 800; /* Extra Bold */
+    font-style: normal;
+}
+
+/* Regular Font */
+@font-face {
+    font-family: metropolis-regular;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.regular.otf') format('truetype');
+}
+
+/* Bold Font */
+@font-face {
+    font-family: metropolis-bold;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.bold.otf') format('truetype');
+}
+
+/* Semi-Bold Font */
+@font-face {
+    font-family: metropolis-semibold;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.semi-bold.otf') format('truetype'); /* Replace with the actual path to your semi-bold font file */
+    font-weight: 600; /* Semi Bold */
+    font-style: normal;
+}
+
+/*--------------------------------------------------*/
+/* USER ACCOUNT SECTION                               */
+/*--------------------------------------------------*/
+
+#useraccount-section {
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: start;
+    height: 100vh;
+    background-image: url(http://localhost/ready_seat_go/images/createevent.svg);
+    background-size: 100%; /* Adjust this value as needed */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/*--------------------------------------------------*/
+/* CONTAINERS                                       */
+/*--------------------------------------------------*/
+
+#container1 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: start;
+    width: 30%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#first-layer {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#first-layer-container {
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+    justify-content: flex-end;
+    width: 90%;
+    height: 85%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Right side container */
+#container2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    width: 70%;
+    height: 100%;
+}
+
+/*--------------------------------------------------*/
+/* HEADER                                           */
+/*--------------------------------------------------*/
+
+#header-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 50%;
+    height: 20%;
+    color: white;
+    box-sizing: border-box;
+    position: absolute;
+    top: 7em;
+    left: 6em;
+    z-index: 1;
+}
+
+#header-label h2 {
+    font-family: 'metropolis-bold', sans-serif;
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+/* Header for the right container */
+#first-layer2 {
+    width: 80%;
+    height: 30%;
+    color: #0E1E6C;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+    padding-bottom: 1em;
+    justify-content: flex-end;
+}
+
+#first-layer2 h2 {
+    font-family: 'metropolis-extrabold', sans-serif;
+    font-style: italic;
+    font-size: 3em;
+    margin-bottom: 5px;
+    color: #0E163E;
+    text-align: center;
+}
+
+#first-layer2 h4 {
+    font-family: 'metropolis-bold', sans-serif;
+    font-size: 1.2em;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 0;
+    color: #3E4565;
+    text-align: center;
+}
+
+/*--------------------------------------------------*/
+/* STEPPER                                          */
+/*--------------------------------------------------*/
+
+#stepper-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 15%;
+    height: 60%;
+    overflow: hidden;
+    margin-right: 0;
+}
+
+#stepper-label-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 60%;
+    width: 60%;
+    margin-top: 80px;
+}
+
+#stepper-label-container div {
+    font-family: 'metropolis-bold', sans-serif;
+    color: white;
+    margin: 0;
+}
+#stepper-label-container div:nth-child(1) {
+    margin-top: 55px;
+}
+
+#stepper-label-container div:nth-child(2) {
+    margin-top: 5px;
+}
+
+#stepper-label-container div:nth-child(3) {
+    margin-top: 5px;
+}
+
+#stepper-label-container div:nth-child(4) {
+    margin-bottom: 25px;
+}
+
+.stepper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 90%;
+    width: 20%;
+    padding: 40px 0;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.step-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #23ABE6;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+    margin: 10px 0;
+}
+
+.step-circle.active {
+    background-color: #23ABE6;
+    color: white;
+}
+
+.step-line {
+    width: 2px;
+    background-color: #23ABE6;
+    height: 30px;
+    position: relative;
+}
+
+.step-line.active {
+    background-color: #23ABE6;
+}
+
+.step-circle.completed {
+    background-color: transparent;
+    background-image: url('http://localhost/ready_seat_go/images/ce-stepper-check.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center; /* Adjust as needed */
+    color: transparent; /* Hide the number */
+}
+
+/*--------------------------------------------------*/
+/* INPUT FIELDS & SELECT (DROPDOWN)                 */
+/*--------------------------------------------------*/
+
+#second-layer2 {
+    gap: 1em;
+    width: 70%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    padding: 5%;
+    box-sizing: border-box;
+}
+
+.input-container {
+    position: relative;
+    margin-bottom: 15px;
+    width: 80%;
+}
+
+.input-container input[type="text"],
+.input-container select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #020047;
+    border-radius: 5px;
+    font-family: 'metropolis-regular', sans-serif;
+    font-size: 1em;
+    outline: none;
+    box-sizing: border-box;
+    -webkit-appearance: none; /* Remove default arrow for select in WebKit browsers */
+    -moz-appearance: none;     /* Remove default arrow for select in Firefox */
+    appearance: none;         /* Remove default arrow for select */
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23020047" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+    background-repeat: no-repeat;
+    background-position-x: 95%;
+    background-position-y: center;
+}
+
+.input-container label {
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    font-family: 'metropolis-regular', sans-serif;
+    font-size: 1em;
+    color: #020047;
+    pointer-events: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.input-container input:focus+label,
+.input-container input:not(:placeholder-shown)+label,
+.input-container select:focus+label,
+.input-container select:not(:placeholder-shown)+label {
+    top: -10px;
+    left: 5px;
+    font-size: 0.8em;
+    color: #0E1E6C;
+    background-color: #FFFFFF;
+    padding: 0 5px;
+}
+
+.input-container input:focus,
+.input-container select:focus {
+    border-color: #0E1E6C;
+}
+
+/* Style for placeholder in select (not consistently supported) */
+.input-container select option:first-child {
+    color: #aaa; /* Light grey color for placeholder */
+}
+
+.file-input {
+    /* Existing styles */
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #020047;
+    border-radius: 5px;
+    font-family: 'metropolis-regular', sans-serif;
+    font-size: 1em;
+    outline: none;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-repeat: no-repeat;
+    background-position-x: 95%;
+    background-position-y: center;
+    margin-top: 1px; /* Adjust this value to increase the space */
+  }
+
+
+/*--------------------------------------------------*/
+/* BUTTONS                                          */
+/*--------------------------------------------------*/
+
+#third-layer2 {
+    gap: 1em;
+    width: 70%;
+    height: 0%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    padding: 5%;
+    box-sizing: border-box;
+}
+
+
+#next-button {
+    background-color: #F2EC26;
+    color: #0E163E;
+    font-family: 'metropolis-bold';
+    font-size: 1em;
+    border: none;
+    border-radius: 10px;
+    padding: .6rem 2rem;
+    cursor: pointer;
+    width: 10em;
+    height: 2em;
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    margin: 0 auto;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#next-button:hover {
+    background-color: #000068;
+    color: #F2EC26;
+    border: 2px solid #F2EC26;
+}

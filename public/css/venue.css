@@ -1,0 +1,363 @@
+/* Fonts Start */
+@font-face {
+  font-family: metropolis-blackitalic;
+  src: url(fonts/metropolis.black-italic.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-black;
+  src: url(fonts/metropolis.black.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-bold;
+  src: url(fonts/metropolis.bold.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-light;
+  src: url(fonts/metropolis.light.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-extrabold;
+  src: url(fonts/metropolis.extra-bold.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-reg;
+  src: url(fonts/metropolis.regular.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-semi;
+  src: url(fonts/metropolis.semi-bold.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-semiitalic;
+  src: url(fonts/metropolis.semi-bold-italic.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-regitalic;
+  src: url(fonts/metropolis.regular-italic.otf) format("opentype");
+}
+/* Fonts End */
+body {
+  background-image: url(images/reservation-bg.svg);
+  background-size: cover;
+}
+#eventvenue-section {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: fit-content;
+  padding: 11em;
+  color: aliceblue;
+}
+#event-details,
+#seats-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+#details-static-container {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  font-family: metropolis-reg;
+  font-size: 1rem;
+  width: 100%;
+  margin-left: 1em;
+}
+#dashboard-secdetails {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  width: 100%;
+}
+#date-container,
+#time-container,
+#price-container,
+#regstat-container {
+  padding: 2em 0 2em;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+#date-label,
+#time-label,
+#price-label,
+#seats-label,
+#reserved-number-detail-label,
+#seat-number-detail-label,
+#available-number-detail-label {
+  font-family: metropolis-bold;
+  font-size: 0.9rem;
+}
+#date-desc,
+#time-start-desc,
+#time-end-desc,
+#price-desc,
+#seats-value,
+#reserved-number-desc,
+#seat-number-desc,
+#available-number-desc {
+  font-family: metropolis-reg;
+  font-size: 0.9rem;
+  letter-spacing: 1;
+}
+
+#event-secdetails {
+  display: flex;
+  flex-direction: row;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+#event-name {
+  font-family: metropolis-extrabold;
+  font-size: 4rem;
+  letter-spacing: -1.2px;
+}
+#venue-name {
+  font-family: metropolis-bold;
+  font-size: 1rem;
+}
+#event-faci,
+#faci {
+  font-family: metropolis-semi;
+  font-size: 1rem;
+  margin-top: 1em;
+}
+#event-status-tag {
+  font-size: 0.7rem;
+  font-family: metropolis-bold;
+  background-color: #f2ec26;
+  color: #020047;
+  border-radius: 1em;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  padding: 0.8em 2em;
+}
+#event-desc {
+  font-size: 0.9rem;
+  text-align: justify;
+  margin-top: 1em;
+}
+#seat-layout-container {
+  width: 100%;
+  padding: 2em;
+}
+#legend-chart {
+  display: flex;
+  flex-direction: row;
+}
+.legend-chart-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-right: 1em;
+  margin-top: 1em;
+  width: 100%;
+}
+.color-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 20%;
+}
+
+#available-color {
+  background-color: aliceblue;
+  /* Example color for available seats */
+}
+
+#selected-color {
+  background-color: #f2ec26;
+  /* Example color for selected seats */
+}
+
+/* Define color for unavailable in legend */
+#unavailable-color {
+  background-color: #23abe6;
+}
+
+#missed-color {
+  background-color: #ff6347; /* Example color for unavailable seats */
+}
+
+.legend-label {
+  font-family: metropolis-reg;
+  font-size: 0.8rem;
+  margin: 0;
+  margin-right: 5px;
+}
+
+/* REGISTRATION STATUS START */
+.price-desc {
+  position: relative;
+  display: inline-block;
+  font-family: "metropolis-reg", sans-serif;
+}
+
+.status-tag {
+  display: flex;
+  align-items: center;
+  background-color: #f2ec26;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #020047;
+  gap: 0.5em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-icon {
+  transition: transform 0.2s ease;
+}
+
+.status-tag.open .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.status-options {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  background-color: #020047;
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  list-style: none;
+  margin: 0;
+  padding: 0.5em 0;
+  display: none;
+  min-width: 100%;
+  z-index: 999;
+}
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: #f2ec26;
+  color: #020047;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.status-tag svg {
+  transition: transform 0.2s ease;
+}
+
+.status-tag.open svg {
+  transform: rotate(180deg);
+}
+
+.status-options {
+  justify-content: center;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  background-color: #f2ec26;
+  color: #020047;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  padding: 6px 0;
+  display: none;
+  min-width: 160px;
+  z-index: 1000;
+}
+
+.status-options li {
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.status-options li:hover {
+  background-color: #23abe6;
+  border-radius: 1em;
+}
+
+/* REGISTRATION STATUS END */
+
+/* BUTTONS START */
+#btn-process-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: fit-content;
+  gap: 1em;
+  justify-content: center;
+}
+/* BUTTONS END */
+
+#seat-details-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 3em;
+  margin-top: 2em;
+  margin-bottom: 1em;
+}
+
+#btn-edit,
+#btn-delete {
+  align-items: center;
+  background-color: #23abe6;
+  color: #020047;
+  border: none;
+  width: 30%;
+  padding: 15px 20px;
+  border-radius: 30px;
+  font-family: metropolis-reg;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+}
+#btn-edit:hover,
+#btn-delete:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px #08a3e694;
+  font-weight: 600;
+}
+#attendee-details-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+}
+#attendee-container1,
+#attendee-container2,
+#attendee-container3 {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+#attendee-inner-container3 {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 0.9em;
+}
+#attendee-header1 {
+  font-family: metropolis-bold;
+  font-size: 1.2rem;
+  margin-bottom: 2em;
+  text-align: left;
+}
+#attendee-header2,
+#attendee-container1-label,
+#attendee-container2-label,
+#attendee-container3-label-date,
+#attendee-container3-label-time {
+  font-family: metropolis-semi;
+  font-size: 0.8rem;
+  margin-bottom: 0.5em;
+}

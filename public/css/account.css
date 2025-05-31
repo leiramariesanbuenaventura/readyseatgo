@@ -1,0 +1,719 @@
+/* Fonts Start */
+@font-face {
+    font-family: metropolis-blackitalic;
+    src: url(fonts/metropolis.black-italic.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-black;
+    src: url(fonts/metropolis.black.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-bold;
+    src: url(fonts/metropolis.bold.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-light;
+    src: url(fonts/metropolis.light.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-extrabold;
+    src: url(fonts/metropolis.extra-bold.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-reg;
+    src: url(fonts/metropolis.regular.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-semi;
+    src: url(fonts/metropolis.semi-bold.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-semiitalic;
+    src: url(fonts/metropolis.semi-bold-italic.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-regitalic;
+    src: url(fonts/metropolis.regular-italic.otf) format('opentype');
+}
+/* Fonts End */
+    *{
+        font-family: metropolis-reg;
+        font-size:0.9rem;
+        color:#0E163E;
+    }
+    body{
+        /* background-image:url(images/account-bg.svg); */
+        background-color:aliceblue;
+        background-size:cover;
+        margin:0 auto;
+    }
+
+    #main-container{
+        display:flex;
+        flex-direction:row;
+        gap:5rem;
+        width:100%;
+        margin:0 auto;
+        overflow: hidden;
+        height:100vh;
+        margin-top:3em;
+        justify-content: center;
+        align-items: center;
+    }
+    .name{
+        display: flex;
+        flex-direction: row;
+        gap:0.5em;
+        color:#0E163E;
+        font-family:metropolis-extrabold;
+    }
+    #surname,#fname{
+        font-size: 3rem;
+        font-family: metropolis-bold;
+        color:#0E163E;
+    }
+    .email{
+        font-family:metropolis-reg;
+        color:#787879;
+        margin-top:1em;
+        margin-bottom:1em;
+    }
+    .acc-status,
+    .reserve-status{
+        display:flex;
+        flex-direction: row;
+        gap:1em;
+        align-items: center;
+    }
+
+.reserve-status-slider {
+  position: relative;
+  width: 100%;
+  margin-top: 1.5em;
+}
+
+
+.reserve-status {
+  display: flex;
+  position: relative;
+  background-color:transparent;
+  border-radius: 10px;
+  width:100%;
+  justify-content: space-between;
+}
+
+.status-btn {
+  flex: 1;
+  color: #787879;
+  text-align: center;
+  padding: 0.6em 1em;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+  font-family: metropolis-light;
+  height: 30px;
+}
+
+.status-btn.selected {
+    color: #020047;
+    font-weight: bold;
+}
+
+.slider-indicator {
+    background-color: #F2EC26;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(100% / 3);
+  height: 100%;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+    #accordion-label{
+        display:flex;
+        flex-direction:row;
+        justify-content:space-between;
+        width:100%;
+        padding-top:1em;
+        padding-bottom:1em;
+    }
+    #inner-container1,#inner-container2{
+        max-width: 540px;
+        margin-top:3rem;
+        width: 100%;
+    }
+    #inner-container1{
+        max-width:42%;
+    }
+    #reservation-list-group{
+        width:100%;
+        background-color: transparent !important;
+    }
+    #list-group-item{
+        font-family:metropolis-reg;
+        display: flex;
+        flex-direction:row;
+        justify-content:space-between;
+        align-items: justify;
+        width: 100%;
+        padding:1.5em 1.5em 1em;
+        margin-bottom: 0.65rem;
+        border:none;
+        border-radius: 1em;
+        background-color: #b4bfe532;
+        color:#020047;
+    }
+    #reservation-list-content-p1{
+        text-align:left;
+        flex:1;
+        width:100%;
+    }
+    .res-date-desc{
+        width:90%;
+        display: flex;
+        justify-content:space-between;
+        gap: 0.4rem;
+    }
+    #reservation-list-content-p2{
+        text-align:right;
+    }
+    .active-acc-stat {
+        background-color:#020047;
+        color:#F2EC26;
+        padding: 1.5em;
+        border-radius: 14px;
+        font-size:0.8rem;
+    }
+    .active-stat {
+        background-color:#ffffff7b;
+        color:#020047;
+        padding: 1.5em;
+        border-radius: 14px;
+    }
+    #figures-container{
+        width:100%;
+        margin-bottom:3em;
+    }   
+    #facts-container{
+            display:flex;
+            flex-direction: row;
+            align-items: center;
+            text-align:center;
+            justify-content:space-between;
+            color: black;
+    }
+    #attendees-container,#events-container,#venues-container{
+            display:flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+    }
+        #lbl-keyfacts-container{
+            display:flex;
+            flex-direction: column;
+        }
+        #events-container{
+            margin-left:5em;
+            margin-right:5em;
+        }
+
+        #lbl-venues,#lbl-events,#lbl-attendees{
+            font-size: 0.9rem;
+            padding-top:0.9em;
+            font-family:metropolis-light;
+        }
+        #count-venues,#count-events,#count-attendees{
+            font-size: 3rem;
+            font-family:metropolis-extrabold;
+            color:#0E163E;
+        }
+
+        #lbl-keyfacts{
+            font-family: metropolis-bold;
+            font-size: 1rem;
+            padding-bottom:1em;
+        }
+        #lbl-keyfacts2{
+            font-family: metropolis-reg;
+            font-size: 1.4rem;
+            text-align: end;
+            width:100%;
+        }
+
+    .reservation-details{
+        margin-top:2em;
+    }
+.detail-header{
+    font-family:metropolis-semi;
+    font-size: 0.9rem;
+    margin-bottom:1.5em;
+}
+.event-description{
+    font-family:metropolis-light;
+    line-height:1em;
+    margin-bottom:1.5em;
+    text-align:justify;
+}
+.event-header{
+    font-size:2.5rem;
+    margin-bottom:0.3em;
+    margin-top:0.3em;
+    font-family: metropolis-bold;
+}
+.date-lbl,.time-lbl,.price-lbl{
+    font-family: metropolis-semi;
+    text-align:center;
+}
+.reservation-details{
+    margin-top:2em;
+}
+.second-reservation-layer{
+    display:flex;
+    flex-direction:row;
+    gap:9rem;
+    align-items: center;
+    justify-content: center;
+    margin-top:3em;
+}
+.reservation-subdetails{
+    display:flex;
+    flex-direction: row;
+    gap:3em;
+    margin-bottom:1.5em;
+}
+#logout-btn{
+    padding:1em;
+    margin-top:1em;
+    padding-left:7em;
+    padding-right:7em;
+    border-radius:10px;
+    border:none;
+    background-color: #8e0013;
+    font-size:0.8rem;
+    color:aliceblue;
+}
+
+#dropdown-reservation-type {
+    background-color: #02004712;      
+    color: #333;                    /* Dark gray text */
+    border: none;         /* Subtle border */
+    border-radius: 6px;             /* Rounded corners */
+    padding: 10px 5px;             /* Spacing inside */
+    font-size: 0.8rem;                /* Readable font size */
+    text-align:center;
+    appearance: none;              /* Remove default arrow styling */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23333" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    cursor: pointer;
+}
+
+#dropdown-reservation-type:focus {
+    outline: none;
+    border-color: #999;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+#qr-code{
+    height:auto;
+    width:80px;
+}
+/* Dropdown Container */
+#dropdown-type {
+    font-family: 'metropolis-reg', sans-serif;
+    font-size: 0.8rem;
+    width: 100%;
+    max-width: 250px;
+    padding: 0.8em 2.5em 0.8em 1em;
+    border: 1px solid rgba(240, 248, 255, 0.3);
+    border-radius: 25px;
+    background-color: rgba(240, 248, 255, 0.1);
+    color: aliceblue;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='aliceblue' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1em center;
+    background-size: 1em;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover State */
+#dropdown-type:hover {
+    background-color: rgba(240, 248, 255, 0.15);
+    border-color: rgba(242, 236, 38, 0.5);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Focus State */
+#dropdown-type:focus {
+    border-color: #F2EC26;
+    background-color: rgba(240, 248, 255, 0.2);
+    box-shadow: 0 0 0 2px rgba(242, 236, 38, 0.2);
+}
+
+#dropdown-type option {
+    padding: 0.8em;
+    background: aliceblue;
+    color: #020047;
+    border:none;
+    font-size: 0.7rem;
+    font-family:metropolis-light;
+}
+
+/* Selected Option */
+#dropdown-type option:checked {
+    background-color: aliceblue;
+    color: #020047;
+}
+
+#dropdown-type:active {
+    transform: translateY(1px);
+}
+
+#dropdown-type:hover {
+    background-position: right 0.8em center;
+}
+
+.user-info-container {
+    display: flex;
+    align-items: center; /* Vertically align user details and profile picture */
+    gap:2.5em;
+    margin-bottom: 1.5rem; /* Add some space below this container */
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column; 
+}
+.profile-picture-wrapper {
+    width: 150px;   /* Changed to match height for a perfect circle */
+    height: 150px;  /* Keep this value, or set both to 300px for a larger circle */
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#profile-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}/* Edit icon overlay */
+.edit-icon-overlay {
+    position: absolute;
+    background-color: rgba(117, 117, 117, 0.6); 
+    color: #fff;
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1rem; /* Adjust icon size */
+    opacity: 0; /* Initially hidden */
+    transition: opacity 0.3s ease;
+}
+
+.profile-picture-wrapper:hover .edit-icon-overlay {
+    opacity: 1; /* Show on hover of the profile picture */
+}
+
+.edit-icon-overlay label {
+    cursor: pointer;
+    margin-bottom: 0; /* Remove default label margin */
+}
+
+/* Hide the file input */
+#upload-profile {
+    display: none;
+}
+@media screen and (max-width: 768px) {
+    #main-container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 2rem;
+        padding-top:9em;
+    }
+    #inner-container1,
+    #inner-container2 {
+        max-width: 90%;
+        margin-top: 2rem;
+    }
+
+    #facts-container {
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    .second-reservation-layer {
+        flex-direction: row;
+        gap: 2rem;
+        padding-bottom:6em;
+    }
+
+    .reservation-subdetails {
+        flex-direction: row;
+        gap: 1.5rem;
+    }
+    .event-description{
+        width:90%;
+    }
+
+    .profile-picture-wrapper {
+    width: 110px;
+    height: 110px; 
+    border-radius: 50%; 
+    overflow: hidden; 
+    border: 3px solid #fff; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+    position: relative;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    }
+
+    #profile-pic {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; 
+        transition: opacity 0.3s ease; 
+    }
+}
+@media screen and (max-width: 576px) {
+    #main-container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1rem;
+        padding-top:6em;
+        height: fit-content;
+    }
+    #inner-container1,
+    #inner-container2 {
+        max-width: 90%;
+        margin-top: 2rem;
+    }
+
+    #facts-container {
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    .second-reservation-layer {
+        flex-direction: row;
+        gap: 2rem;
+        padding-bottom:6em;
+    }
+
+    .reservation-subdetails {
+        flex-direction: row;
+        gap: 1.5rem;
+    }
+    .event-description{
+        width:90%;
+    }
+
+    .profile-picture-wrapper {
+    width: 110px;
+    height: 110px; 
+    border-radius: 50%; 
+    overflow: hidden; 
+    border: 3px solid #fff; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+    position: relative;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    }
+
+    #profile-pic {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; 
+        transition: opacity 0.3s ease; 
+    }
+}
+
+/* Styles for the time, date, and price description blocks */
+.date-desc,
+.time-desc,
+.price-desc {
+    text-align: center; /* This will center the text within these elements */
+    font-size: 1.1em;
+    font-weight: 600;
+    width:100%;
+    color: #333;
+}
+
+/* Ensure the parent blocks are set up for proper centering if they have padding/margin */
+.date-block,
+.time-block,
+.price-block {
+    /* Existing styles, ensure these are present */
+    border-radius: 8px;
+        width:100%;
+    text-align: center; /* Also center the content of the block itself */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+/* You might want to explicitly center the labels too for consistency */
+.date-lbl,
+.time-lbl,
+.price-lbl {
+    text-align: center; /* Center the labels */
+    font-size: 0.85em;
+    color: #777;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+.reservation-item {
+    display: flex;
+    width:100%;
+    border:none;
+    flex-direction: column; /* Stacks date/time and event name vertically */
+    padding: 15px 20px;
+    /* Use rgba for semi-transparent AliceBlue background */
+    background-color: rgba(240, 248, 255, 0.7); /* AliceBlue with 70% opacity */
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    text-align: left;
+    outline: none; /* Remove default outline on focus */
+    border-bottom: 1px solid rgba(238, 238, 238, 0.5); /* Subtle, semi-transparent border */
+    font-family: 'Metropolis-Reg', sans-serif; /* Apply Metropolis font */
+}
+
+.reservation-item:last-child {
+    border-bottom: none; /* No border after the last item */
+}
+
+/* Hover state remains a bit more opaque or a different color for feedback */
+.reservation-item:hover {
+    background-color: rgba(230, 242, 255, 0.9); /* Slightly more opaque light blue on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* More pronounced shadow on hover */
+}
+
+/* Active (selected) state for a clear indication */
+.reservation-item.active-res {
+    background-color: rgba(219, 234, 255, 0.95); /* A more distinct, almost opaque blue for selected item */
+    border-left: 5px solid #007bff; /* Left border to strongly indicate selection */
+    padding-left: 15px; /* Adjust padding due to new border */
+    width:100%;
+    border:none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Text colors within the reservation item (to ensure dark text) */
+#reservation-list-content-p1 .res-date-desc,
+#res-event-desc,
+#reservation-list-content-p2 {
+    color: #333; /* Dark grey for general text */
+}
+
+.res-status {
+    /* Keep status badge colors as they are, or adjust if needed for contrast */
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    text-transform: uppercase;
+}
+
+.res-status.attended {
+    background-color: #d4edda; /* Light green */
+    color: #155724; /* Dark green text */
+}
+
+.res-status.upcoming {
+    background-color: #fff3cd; /* Light yellow */
+    color: #856404; /* Dark yellow text */
+}
+
+.res-status.missed {
+    background-color: #f8d7da; /* Light red */
+    color: #721c24; /* Dark red text */
+}
+
+#res-venue-desc {
+    color: #007bff; /* Primary blue for venue, remains prominent */
+}
+
+/* Ensure the font family is applied consistently where needed, if not already global */
+/* (These were already defined in the previous "no borders" CSS, but repeated here for clarity) */
+#calendar-reservations-container,
+#accordion-label,
+#ongoing-res-label,
+#sort select,
+.list-group,
+/* .reservation-item is already handled above */
+#reservation-list-content-p1,
+#res-event-desc,
+#reservation-list-content-p2,
+.no-reservations {
+    font-family: 'Metropolis-Reg', sans-serif;
+}
+
+/* If you need to make the overall list background semi-transparent AliceBlue as well */
+.list-group {
+    max-height: 400px;
+    overflow-y: auto;
+    border-radius: 8px;
+    padding: 0;
+    /* Use rgba for semi-transparent AliceBlue */
+    background-color: rgba(240, 248, 255, 0.4); /* Lighter opacity for the container */
+    box-shadow: inset 0 1px 5px rgba(0,0,0,0.02);
+}
+/* Reservations List Container - Make it Scrollable */
+.list-group {
+    /* Set a maximum height for the list */
+    max-height: 200px; /* Adjust this value as needed (e.g., 350px, 450px) */
+    overflow-y: auto;
+
+    /* These are from previous customizations, ensure they are still here: */
+    border-radius: 8px;
+    padding: 0;
+    background-color: rgba(240, 248, 255, 0.4); /* Semi-transparent AliceBlue background */
+    box-shadow: inset 0 1px 5px rgba(0,0,0,0.02);
+}
+
+/* Optional: Customize scrollbar appearance for a cleaner look (Webkit browsers) */
+.list-group::-webkit-scrollbar {
+    width: 8px; /* Width of the scrollbar */
+}
+
+.list-group::-webkit-scrollbar-track {
+    background: transparent; /* Track background (transparent) */
+}
+
+.list-group::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2); /* Thumb color (light black/grey) */
+    border-radius: 4px; /* Rounded corners for the thumb */
+    border: 2px solid transparent; /* Push color slightly inward for a thinner look */
+    background-clip: content-box; /* Only apply background to content-box */
+}
+
+.list-group::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 0, 0, 0.3); /* Darker thumb on hover */
+}
+
+
+/* Responsive adjustment for smaller screens */
+@media (max-width: 576px) {
+    .list-group {
+        max-height: 300px; /* Adjust max height for mobile viewports */
+    }
+}

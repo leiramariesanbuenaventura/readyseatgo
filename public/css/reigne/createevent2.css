@@ -1,0 +1,736 @@
+/* -------------------------------------------------------------------------- */
+/* Fonts                                                                    */
+/* -------------------------------------------------------------------------- */
+
+/* Define the metropolis-extrabold font */
+@font-face {
+    font-family: metropolis-extrabold;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.extra-bold.otf') format('opentype');
+    font-weight: 800; /* Extra Bold */
+    font-style: normal;
+}
+
+/* Define the metropolis-regular font */
+@font-face {
+    font-family: metropolis-regular;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.regular.otf') format('opentype');
+}
+
+/* Define the metropolis-bold font */
+@font-face {
+    font-family: metropolis-bold;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.bold.otf') format('opentype');
+}
+
+/* Define the metropolis-semibold font */
+@font-face {
+    font-family: metropolis-semibold;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.semi-bold.otf') format('opentype');
+    font-style: normal;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Main Section                                                             */
+/* -------------------------------------------------------------------------- */
+
+/* Style for the user account section (parent container) */
+#useraccount-section {
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: start;
+    height: 100vh;
+    background-image: url(http://localhost/ready_seat_go/images/createevent.svg);
+    background-size: 100%; /* Adjust this value as needed */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+body{
+    overflow-y:hidden;
+}
+
+/* Style for the main content containers (left and right) */
+#container1,
+#container2 {
+    display: flex;
+    /* width: 50%; */
+    height: 100%;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Left Side Container (container1)                                         */
+/* -------------------------------------------------------------------------- */
+
+/* Style for the left side container */
+#container1 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: start;
+    width: 30%;
+    height: 100%;
+    /* background-color: rebeccapurple; */
+    overflow: hidden;
+}
+
+/* Style for the first layer within the left container */
+#first-layer {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    width: 100%;
+    height: 100%;
+    /* background-color: rgb(76, 153, 51); */
+    overflow: hidden;
+}
+
+/* Style for the container holding the header label and stepper */
+#first-layer-container {
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+    justify-content: flex-end;
+    width: 90%;
+    height: 85%;
+    /* background-color: navy; */
+    overflow: hidden;
+    position: relative;
+}
+
+/* Style for the header label */
+#header-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 50%;
+    height: 20%;
+    color: white;
+    box-sizing: border-box;
+    /* background-color: fuchsia; */
+    position: absolute;
+    top: 7em;
+    left: 6em;
+    z-index: 1;
+
+}
+
+/* Style for the header label's h2 element */
+#header-label h2 {
+    font-family: 'metropolis-bold', sans-serif;
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+/* Style for the radio button container */
+.radio-container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 10px;
+    flex-direction: column; /* Arrange label and radio buttons vertically */
+    align-items: flex-start; /* Align items to the left */
+}
+
+/* Style for a generic h2 element used as input */
+.h2{
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #020047;
+        border-radius: 5px;
+        font-family: 'metropolis-regular', sans-serif;
+        font-size: 1em;
+        outline: none;
+}
+
+/* Style for the labels within the radio container */
+.radio-container label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'metropolis-regular', sans-serif;
+}
+
+/* Style for the "Time Preference" label specifically */
+.radio-container > label { /* Style the "Time Preference" label */
+    margin-bottom: 5px;
+}
+
+/* Style for the radio input elements */
+.radio-container input[type="radio"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #0E1E6C;
+    border-radius: 50%;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Style for the checked state of the radio input elements */
+.radio-container input[type="radio"]:checked {
+    background-color: #F2EC26;
+    border-color: #F2EC26;
+}
+
+/* Style for the inner circle when the radio button is checked */
+.radio-container input[type="radio"]:checked::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin: auto;
+}
+
+/* Style for the stepper container */
+#stepper-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 15%;
+    height: 60%;
+    /* background-color: plum; */
+    overflow: hidden;
+    margin-right: 0;
+}
+
+/* Style for the stepper label container */
+#stepper-label-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 60%;
+    width: 60%;
+    /* background-color: lightgreen; */
+    margin-top: 80px;
+}
+
+/* Style for the individual labels within the stepper label container */
+#stepper-label-container div {
+    font-family: 'metropolis-bold', sans-serif;
+    color: white;
+    margin: 0;
+    /* background-color: red; */
+}
+/* Style for the first label in the stepper label container */
+#stepper-label-container div:nth-child(1) {
+    margin-top: 55px;
+
+ }
+
+ /* Style for the second label in the stepper label container */
+ #stepper-label-container div:nth-child(2) {
+    margin-top: 5px;
+ }
+
+ /* Style for the third label in the stepper label container */
+ #stepper-label-container div:nth-child(3) {
+    margin-top: 5px;
+ }
+
+ /* Style for the fourth label in the stepper label container */
+ #stepper-label-container div:nth-child(4) {
+    margin-bottom: 25px;
+ }
+
+/* -------------------------------------------------------------------------- */
+/* Stepper Styles                                                             */
+/* -------------------------------------------------------------------------- */
+
+/* Style for the main stepper component */
+.stepper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 90%;
+    width: 20%;
+    padding: 40px 0;
+
+}
+
+/* Style for each step in the stepper */
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Style for the circle in each step */
+.step-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #23ABE6;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+    margin: 10px 0;
+
+}
+
+/* Style for the active state of the step circle */
+.step-circle.active {
+    background-color: #23ABE6;
+    color: white;
+
+}
+
+/* Style for the line connecting the steps */
+.step-line {
+    width: 2px;
+    background-color: #23ABE6;
+    height: 30px;
+    position: relative;
+
+}
+
+/* Style for the active state of the step line */
+.step-line.active {
+    background-color: #23ABE6;
+
+}
+
+/* Style for the completed step circle */
+.step-circle.completed {
+    background-color: transparent;
+    background-image: url('http://localhost/ready_seat_go/images/ce-stepper-check.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center; /* Adjust as needed */
+    color: transparent; /* Hide the number */
+}
+
+/* Style for the animated check icon */
+.animated-check {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #28a745;
+    color: white;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    background-image: url('http://localhost/ready_seat_go/images/ce-stepper-check.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+
+
+}
+
+/* Style to show the animated check icon */
+.animated-check.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Right Side Container (container2)                                        */
+/* -------------------------------------------------------------------------- */
+
+/* Style for the right side container */
+#container2 {
+    display: flex;
+    flex-direction: column; /* Keep container2 as a column */
+    align-items: center;
+    justify-content: start;
+    width: 70%;
+    height: 100%;
+    /* background-color: rgb(239, 135, 140); */
+}
+
+/* Style for the first layer within the right container (header section) */
+#first-layer2 {
+    width: 80%;
+    height: 30%;
+    color: #0E1E6C;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+    /* background-color: aqua; */
+    padding-bottom: 1em;
+    justify-content: flex-end;
+}
+
+/* Style for the h2 element in the first layer of the right container (main title) */
+#first-layer2 h2 {
+    font-family: 'metropolis-extrabold', sans-serif;
+    font-style: italic;
+    font-size: 3em;
+    margin-bottom: 5px;
+    color: #0E163E;
+    text-align: center;
+}
+
+/* Style for the h4 element in the first layer of the right container (subtitle) */
+#first-layer2 h4 {
+    font-family: 'metropolis-bold', sans-serif;
+    font-size: 1.2em;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 0;
+    color: #3E4565;
+    text-align: center;
+}
+
+/* Style for the horizontal layers within the right container (grouping inputs) */
+.horizontal-layers {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: flex-start;
+    width: 70%;
+    height: 50%;
+    box-sizing: border-box;
+    /* background-color: yellow;  */
+ }
+
+ /* Style for the second layer within the right container (input fields) */
+  #second-layer2 {
+    width: 80%;
+    height: 100%;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Keep this to align items from the top */
+    align-items: center; /* Center items horizontally */
+    position: relative;
+    box-sizing: border-box;
+    /* background-color: rgb(207, 203, 203); */
+}
+
+/* Style for a generic input container (holds input and label) */
+.input-container {
+    position: relative;
+    margin-bottom: 15px;
+    width: 80%;
+}
+
+/* Style for text and number input fields */
+.input-container input[type="text"],
+.input-container input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #020047;
+    border-radius: 5px;
+    font-family: 'metropolis-regular', sans-serif;
+    font-size: 1em;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Style for the labels within the input container */
+.input-container label {
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    font-family: 'metropolis-regular', sans-serif;
+    font-size: 1em;
+    color: #020047;
+    pointer-events: none;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Style for the label when the input is focused or has content (floating label) */
+.input-container input:focus+label,
+.input-container input:not(:placeholder-shown)+label {
+    top: -10px;
+    left: 5px;
+    font-size: 0.8em;
+    color: #0E1E6C;
+    background-color: #FFFFFF;
+    padding: 0 5px;
+}
+
+/* Style for the input when focused */
+.input-container input:focus {
+    border-color: #0E1E6C;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Time Picker                                                                */
+/* -------------------------------------------------------------------------- */
+
+/* Style for the time input group (grouping start and end time) */
+.time-input-group {
+    display: flex;
+    width: 80%;
+    gap: 3em;
+    margin-bottom: 15px;
+}
+
+/* Style for the input container within the time input group */
+.time-input-group .input-container {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+/* Style for the time input field (specific width - might be redundant) */
+input[type="time"] {
+    width: 150px;
+}
+
+/* General style for time input */
+input[type="time"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #020047;
+    border-radius: 5px;
+    font-family: 'metropolis-regular', sans-serif;
+    font-size: 1em;
+    outline: none;
+    box-sizing: border-box;
+}
+
+/* Style for the label within the time input group */
+.time-input-group .input-container label {
+    top: -8px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Calendar                                                                   */
+/* -------------------------------------------------------------------------- */
+/* Compact Calendar Outer Container (for overall positioning and spacing) */
+#calendar-container-outer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center; /* Centers the calendar container */
+    width: 100%; /* Takes up the full width of its parent */
+
+}
+/* Compact Calendar Container (main calendar wrapper) */
+#calendar-container {
+    border-radius: 10px;
+    padding: .5rem; /* Increased padding */
+    width: 80%; /* Currently set to 70% */
+    max-width: 70%;
+    box-sizing: border-box;
+    border: 1px solid #ddd; /* Example border */
+}
+
+/* Calendar Header - Compact (contains month/year and navigation buttons) */
+.calendar-header {
+    font-family: metropolis-bold;
+    color: #020047;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1em; /* Increased margin */
+    margin-top: 1em;
+}
+
+/* Style for today's date display */
+#today-date {
+    color: #020047;
+    font-family: metropolis-regular; /* Apply regular font */
+    font-size: 0.8em;
+    text-align: center;
+    margin-top: 1.5em;
+}
+
+/* Style for the selected date display */
+#selected-date {
+    color: #020047;
+    font-family: metropolis-bold;
+    font-size: .5 em;
+    font-weight: normal;
+}
+
+/* Style for the calendar header buttons (previous/next month) */
+.calendar-header button {
+    background: none;
+    border: none;font-size: 1rem; /* Increased font size */
+    cursor: pointer;
+    color: #0066ff;
+    padding: 0.5rem 1rem; /* Increased padding */
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+/* Style for the current month and year display */
+#current-month-year {
+    margin: 0;
+    font-size: 1.2rem; /* Increased font size */
+    letter-spacing: -0.5px;
+    color: #020047;
+    font-family: metropolis-bold;
+}
+
+/* Weekdays - Compact (row of day abbreviations) */
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.8rem; /* Increased font size */
+    color: #5f5f5f;
+    margin-bottom: 0.5rem; /* Increased margin */
+}
+
+/* Dates Grid - Compact (grid of calendar days) */
+.calendar-dates {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.3em; /* Increased gap */
+}
+
+/* Style for each date cell in the calendar */
+.calendar-dates div {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    font-size: 0.9rem; /* Increased font size */
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    padding: 0.3rem; /* Increased padding */
+    font-family: metropolis-regular; /* Apply regular font */
+}
+
+/* Style for the selected date cell */
+.calendar-dates div.selected {
+    background-color: #0066ff5b;
+    font-size: 0.95rem; /* Increased font size */
+}
+
+/* -------------------------------------------------------------------------- */
+/* Third Layer (Right Container)                                            */
+/* -------------------------------------------------------------------------- */
+
+/* Style for the third layer in the right container (time preference options) */
+#third-layer2 {
+display: flex;
+flex-direction: column;
+align-items: flex-start; /* Align items to the left */
+justify-content: flex-start;
+width: 40%; /* Adjust width as needed */
+height: 100%;
+position: relative;
+padding-top: 2em;
+box-sizing: border-box;
+/* background-color: paleturquoise; */
+}
+
+/* Style for the time preference label */
+#third-layer2 .time-preference-label {
+font-family: 'metropolis-semibold', sans-serif;
+font-size: 1em;
+margin-bottom: 1em; /* Add margin below the label */
+}
+
+/* Style for the duration label */
+#third-layer2 .duration-label {
+font-family: 'metropolis-regular', sans-serif;
+font-style: italic;
+font-size: .7em;
+}
+
+/* Style for the radio container within the third layer */
+#third-layer2 .radio-container {
+margin-top: 1em; /* Add margin above the radio buttons */
+}
+
+/* -------------------------------------------------------------------------- */
+/* Fourth Layer (Right Container)                                           */
+/* -------------------------------------------------------------------------- */
+
+/* Style for the fourth layer in the right container (next button container) */
+#fourth-layer2 {
+    width: 15%;
+    height: 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: absolute;
+    bottom: 15%; /* Changed from 3% to move it higher */
+    right: 14%;
+    box-sizing: border-box;
+margin: 0;
+padding: 0;
+
+}
+
+/* Style for invalid input fields */
+input:invalid {
+    border: 2px solid red;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Next Button                                                                */
+/* -------------------------------------------------------------------------- */
+
+/* Style for the next button */
+#next-button {
+    background-color: #FFFFFF;
+    border: 2px solid #000068;
+    color: #0E163E;
+    font-family: 'metropolis-bold';
+    font-size: 1em;
+    border-radius: 10px;
+    padding: .6rem 2rem;
+    cursor: pointer;
+    width: 10em;
+    height: 2em;
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    margin: 0 auto;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#next-button:focus {
+    background-color: #000068;
+    color: white;
+    outline: none; /* Remove default focus outline if you want a custom one */
+}
+#next-button:hover {
+    background-color: #000068;
+    color: #d5d5d5;
+    outline: none;
+}
+
+/* Style for the time preference label (redundant - already defined in #third-layer2) */
+.time-preference-label {
+    font-family: 'metropolis-semibold', sans-serif;
+    font-size: 1em;
+}
+
+/* Style for the duration label (redundant - already defined in #third-layer2) */
+.duration-label {
+    font-family: 'metropolis-regular', sans-serif;
+    font-style: italic;
+    font-size: 0.5em;
+}
+
+.error-message {
+    color: #FF4D4D;  
+    font-size: 0.6em;  
+    margin-top: 5px;
+    font-weight: bold;  
+    display: block;  
+    font-family: 'metropolis-regular';
+    font-style: italic;
+    font-weight: lighter;
+
+}

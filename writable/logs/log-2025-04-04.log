@@ -1,0 +1,514 @@
+CRITICAL - 2025-04-04 11:57:29 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 11:57:47 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 11:58:03 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first/index]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 11:58:15 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first/index]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(19): view('first', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 11:58:23 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first/index]
+in APPPATH\Controllers\First.php on line 22.
+ 1 APPPATH\Controllers\First.php(22): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Controllers\\First.php', 22)
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 11:59:35 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first/index]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 11:59:42 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 11:59:57 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:01:18 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:01:56 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:02:09 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:03:45 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(8): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:03:46 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(8): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:03:46 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(8): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:03:47 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(8): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:05:44 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:07:40 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(16): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:08:05 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:08:13 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:11:19 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:11:33 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:11:42 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:11:43 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:11:43 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:11:43 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:11:43 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:11:43 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:11:44 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:11:46 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 4.
+ 1 APPPATH\Views\first.php(4): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 4)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:12:04 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 3.
+ 1 APPPATH\Views\first.php(3): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 3)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:12:05 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 3.
+ 1 APPPATH\Views\first.php(3): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 3)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:12:21 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 3.
+ 1 APPPATH\Views\first.php(3): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 3)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(14): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:13:16 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 3.
+ 1 APPPATH\Views\first.php(3): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 3)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(8): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:14:14 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 3.
+ 1 APPPATH\Views\first.php(3): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 3)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(8): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:15:32 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 3.
+ 1 APPPATH\Views\first.php(3): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 3)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(15): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:15:33 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 3.
+ 1 APPPATH\Views\first.php(3): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 3)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(15): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2025-04-04 12:15:33 --> ErrorException: Undefined variable $samplevar
+[Method: GET, Route: first]
+in APPPATH\Views\first.php on line 3.
+ 1 APPPATH\Views\first.php(3): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $samplevar', 'D:\\xampp\\htdocs\\CI\\app\\Views\\first.php', 3)
+ 2 SYSTEMPATH\View\View.php(224): include('D:\\xampp\\htdocs\\CI\\app\\Views\\first.php')
+ 3 SYSTEMPATH\View\View.php(227): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1173): CodeIgniter\View\View->render('first', [], true)
+ 5 APPPATH\Controllers\First.php(15): view('first')
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\First->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\First))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(334): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))

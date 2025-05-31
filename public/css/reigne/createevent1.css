@@ -1,0 +1,563 @@
+/* -------------------------------------------------------------------------- */
+/* FONT FACES                                */
+/* -------------------------------------------------------------------------- */
+
+@font-face {
+    font-family: metropolis-extrabold;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.extra-bold.otf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: metropolis-regular;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.regular.otf') format('truetype');
+}
+
+@font-face {
+    font-family: metropolis-bold;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.bold.otf') format('truetype');
+}
+
+/* -------------------------------------------------------------------------- */
+/* NAVIGATION BAR                             */
+/* -------------------------------------------------------------------------- */
+
+.navbar{
+    box-sizing: border-box;
+    padding-top: 0.5rem; /* Reduced top padding */
+    padding-bottom: 0.5rem; /* Reduced bottom padding */
+    min-height: auto; /* Override default min-height */
+}
+/* Main container adjustments */
+.navbar > .container-fluid {
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    width: 100%;
+    align-items: center;
+    padding-left: 1rem; /* Standardize container padding */
+    padding-right: 1rem; /* Standardize container padding */
+}
+
+/* Navbar container - updated */
+.navbar.navbar-expand-lg {
+    position: fixed;
+    width: 100%;
+    color: aliceblue;
+    background-color: #020047dc;
+    box-shadow: 0px 9px 15px rgba(0, 0, 0, 0.2);
+    z-index: 2000;
+    transition: all 0.3s ease;
+    padding-top: 0.5rem; /* Reduced top padding */
+    padding-bottom: 0.5rem; /* Reduced bottom padding */
+    min-height: auto; /* Override default min-height */
+}
+
+/* Expanded state */
+.navbar.navbar-expand-lg.show {
+    background-color: #020047;
+    padding-bottom: 0.5rem; /* Adjust if needed */
+}
+
+/* Logo styling */
+#rsg-image-logo {
+    background-image: url('images/combined-logo.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-left: 1em;
+    display: inline-block;
+    width: 80px; /* Slightly smaller logo */
+    height: 1.7em; /* Adjust height accordingly */
+    text-indent: -9999px;
+    overflow: hidden;
+}
+
+.navbar-collapse {
+    flex-grow: 0 !important; /* Override Bootstrap's flex-grow: 1 */
+    width: auto;
+    margin-top: 0; 
+    margin-bottom: 0;
+}
+
+.navbar-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    padding: 0;
+    margin: 0;
+}
+
+/* Individual nav items */
+.nav-item {
+    padding: 0.3em 1em; /* Reduced padding */
+    margin: 0 0.3em; /* Reduced margin */
+    text-align: center;
+    border-radius: 10em;
+    transition: all 0.3s ease-in-out;
+    white-space: nowrap;
+    transform: translateY(-2px);
+}
+
+.nav-link {
+    padding: 0.5em 0.8em; /* Reduced padding */
+    color: rgba(240, 248, 255, 0.679) !important;
+    font-family: metropolis-regular; /* Use regular for better readability at smaller size */
+    font-size: 0.75rem !important; /* Slightly smaller font size */
+}
+
+/* Account container - stays on the right */
+.d-flex.align-items-center {
+    margin-left: auto;
+}
+
+.navbar-nav .nav-item:hover {
+    background-color: #F2EC26;
+    border-radius: 20px;
+    font-family: metropolis-bold;
+}
+.navbar-nav .nav-item:hover .nav-link{
+    color: #020047 !important;
+    font-family: metropolis-bold;
+}
+.navbar-nav .nav-item:active .nav-link{
+    color: #020047 !important;
+    font-family: metropolis-bold;
+}
+
+#account-container, #logo-container{
+    padding-left:1rem; /* Reduced padding */
+    padding-right:1rem; /* Reduced padding */
+}
+
+#account-content-container{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#rsg-image-logo{
+    background-image: url(images/combined-logo.svg);
+    background-size: cover;
+    height: 4vh; /* Reduced height */
+    width: 12vh; /* Reduced width */
+}
+
+#account-profile {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+#account-name{
+    font-size: 0.9rem;; /* Slightly smaller font size */
+    font-family: metropolis-extrabold;
+    margin-right:0.5em; /* Reduced margin */
+}
+
+#account-profile i {
+    color: aliceblue;
+    font-size: 1.2rem; /* Reduced icon size */
+    margin-right: 0.5em; /* Reduced margin */
+    transition: all 0.3s ease;
+}
+
+#account-profile:hover i {
+    color: #1a8ccc;
+    transform: scale(1.1);
+}
+
+/* -------------------------------------------------------------------------- */
+/* USER ACCOUNT SECTION                          */
+/* -------------------------------------------------------------------------- */
+
+#useraccount-section {
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: start;
+    height: 100vh;
+    background-image: url(http://localhost/ready_seat_go/images/createevent.svg);
+    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* -------------------------------------------------------------------------- */
+/* LEFT SIDE CONTAINER                          */
+/* -------------------------------------------------------------------------- */
+
+#container1 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: start;
+    width: 30%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#first-layer {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+
+#first-layer-container {
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+    justify-content: flex-end;
+    width: 90%;
+    height: 85%;
+    overflow: hidden;
+    position: relative;
+}
+
+#header-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 50%;
+    height: 20%;
+    color: white;
+    box-sizing: border-box;
+    position: absolute;
+    top: 7em;
+    left: 6em;
+    z-index: 1;
+
+}
+
+#header-label h2 {
+    font-family: 'metropolis-bold', sans-serif;
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* STEPPER                                 */
+/* -------------------------------------------------------------------------- */
+
+#stepper-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 15%;
+    height: 60%;
+    overflow: hidden;
+    margin-right: 0;
+}
+
+#stepper-label-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 60%;
+    width: 60%;
+    margin-top: 80px;
+}
+
+#stepper-label-container div {
+    font-family: 'metropolis-bold', sans-serif;
+    color: white;
+    margin: 0;
+}
+#stepper-label-container div:nth-child(1) {
+    margin-top: 55px;
+
+}
+
+#stepper-label-container div:nth-child(2) {
+    margin-top: 5px;
+}
+
+#stepper-label-container div:nth-child(3) {
+    margin-top: 5px;
+}
+
+#stepper-label-container div:nth-child(4) {
+    margin-bottom: 25px;
+}
+
+/* para sa stepper */
+
+.stepper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 90%;
+    width: 20%;
+    padding: 40px 0;
+
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.step-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #23ABE6;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+    margin: 10px 0;
+
+}
+
+.step-circle.active {
+    background-color: #23ABE6;
+    color: white;
+
+}
+
+.step-line {
+    width: 2px;
+    background-color: #23ABE6;
+    height: 30px;
+    position: relative;
+
+}
+
+.step-line.active {
+    background-color: #23ABE6;
+
+}
+
+.step-circle.completed {
+    background-color: transparent;
+    background-image: url('http://localhost/ready_seat_go/images/ce-stepper-check.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center; /* Adjust as needed */
+    color: transparent; /* Hide the number */
+}
+
+
+.animated-check {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #28a745;
+    color: white;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    background-image: url('http://localhost/ready_seat_go/images/ce-stepper-check.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+
+
+}
+
+.animated-check.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* -------------------------------------------------------------------------- */
+/* RIGHT SIDE CONTAINER                         */
+/* -------------------------------------------------------------------------- */
+
+#container2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    width: 70%;
+    height: 100%;
+
+}
+
+#first-layer2 {
+    width: 80%;
+    /* height: 30%; */
+    color: #0E1E6C;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+    padding-bottom: 0.5em;
+    justify-content: flex-end;
+}
+
+#first-layer2 h2 {
+    font-family: 'metropolis-extrabold', sans-serif;
+    font-style: italic;
+    font-size: 3em;
+    margin-bottom: 5px;
+    color: #0E163E;
+    text-align: center;
+}
+
+#first-layer2 h4 {
+    font-family: 'metropolis-bold', sans-serif;
+    font-size: 1.2em;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 0;
+    color: #3E4565;
+    text-align: center;
+}
+
+#second-layer2, form{
+    gap: 0.5em;
+    width: 70%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+    padding: 2%;
+    box-sizing: border-box;
+}
+form{
+    width:100%
+}
+.input-container {
+    position: relative;
+    margin-bottom: 15px;
+    width: 90%;
+}
+
+.input-container input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #020047;
+    border-radius: 5px;
+    font-family: 'metropolis-regular', sans-serif;
+    font-size: 1em;
+    outline: none;
+    box-sizing: border-box; /* Ensure padding and border are included in the width */
+}
+
+.input-container label {
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    font-family: 'metropolis-regular', sans-serif;
+    font-size: 1em;
+    color: #020047;
+    pointer-events: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.input-container input:focus+label,
+.input-container input:not(:placeholder-shown)+label {
+    top: -10px;
+    left: 5px;
+    font-size: 0.8em;
+    color: #0E1E6C;
+    background-color: #FFFFFF;
+    padding: 0 5px;
+}
+
+
+
+.input-container input:focus {
+    border-color: #0E1E6C;
+}
+
+#third-layer2 {
+    gap: 1em;
+    width: 100%;
+    height: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: end;
+    position: relative;
+    padding: 10%;
+    box-sizing: border-box;
+    /* background-color: #0E163E; */
+}
+
+
+#next-button {
+    background-color: #FFFFFF;
+    border: 2px solid #000068;
+    color: #0E163E;
+    font-family: 'metropolis-bold';
+    font-size: 1em;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 10em;
+    height: 2em;
+    position: absolute;
+    margin: 0 auto;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#next-button:focus {
+    background-color: #000068;
+    color: white;
+    outline: none; /* Remove default focus outline if you want a custom one */
+}
+#next-button:hover {
+    background-color: #000068;
+    color: #d5d5d5;
+    outline: none;
+}
+
+/* TYPOGRAPHY                                  */
+/* -------------------------------------------------------------------------- */
+
+.time-preference-label {
+    font-family: 'metropolis-semibold', sans-serif;
+    font-size: 1em;
+}
+
+.duration-label {
+    font-family: 'metropolis-regular', sans-serif;
+    font-style: italic;
+    font-size: 0.5em;
+}
+
+.file-input {
+    /* Existing styles */
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #020047;
+    border-radius: 5px;
+    font-family: 'metropolis-regular', sans-serif;
+    font-size: 1em;
+    outline: none;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-repeat: no-repeat;
+    background-position-x: 95%;
+    background-position-y: center;
+    margin-top: 1px; /* Adjust this value to increase the space */
+  }

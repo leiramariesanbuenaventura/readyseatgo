@@ -1,0 +1,484 @@
+/* ====================== */
+/* FONT FACE DEFINITIONS */
+/* ====================== */
+@font-face {
+  font-family: metropolis-blackitalic;
+  src: url(fonts/metropolis.black-italic.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-black;
+  src: url(fonts/metropolis.black.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-bold;
+  src: url(fonts/metropolis.bold.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-light;
+  src: url(fonts/metropolis.light.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-extrabold;
+  src: url(fonts/metropolis.extra-bold.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-reg;
+  src: url(fonts/metropolis.regular.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-semi; /* Corrected font-family name */
+  src: url(fonts/metropolis.semi-bold.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-semiitalic;
+  src: url(fonts/metropolis.semi-bold-italic.otf) format("opentype");
+}
+@font-face {
+  font-family: metropolis-regitalic;
+  src: url(fonts/metropolis.regular-italic.otf) format("opentype");
+}
+
+/* ====================== */
+/* MAIN PREVIEW LAYOUT */
+/* ====================== */
+body {
+  /* Changed #body to body as #body is not an ID in your HTML */
+  overflow-x: hidden; /* Prevent horizontal scrollbar */
+  margin: 0; /* Remove default body margin */
+  padding: 0; /* Remove default body padding */
+}
+
+#preview-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  padding: 1.4rem;
+  background-image: url(images/preview-bg.svg);
+  box-sizing: border-box;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat; /* Ensure background doesn't repeat */
+  font-family: metropolis-semi, sans-serif;
+}
+
+#preview-upper-container {
+  text-align: center;
+  margin-bottom: 15px;
+  width: 90%; /* Responsive width */
+  max-width: 800px; /* Max width for larger screens */
+  box-sizing: border-box;
+  margin-top: 8em;
+}
+
+.title-highlight-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5em;
+}
+
+.preview-title {
+  color: white;
+  font-size: 3em;
+  font-family: metropolis-bold;
+  margin-right: 0.3em;
+  margin-top: 0.5rem;
+}
+
+.preview-highlight {
+  color: #f2ec26;
+  font-family: metropolis-black;
+  font-size: 2.7em;
+}
+
+.preview-subtitle {
+  color: white;
+  font-size: 1em;
+  margin-bottom: 1.5em;
+  line-height: 1.4;
+  text-align:center;
+  font-family: metropolis-reg;
+}
+
+#preview-lower-container {
+  width: 90%; /* Make it more responsive */
+  max-width: 900px; /* Set a max-width for better control on large screens */
+  box-sizing: border-box;
+  padding: 25px;
+  border-radius: 2em;
+  margin-bottom: 2em;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.preview-details-box {
+  margin-bottom: 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#eventname-label {
+  font-size: 3em;
+  color: inherit;
+  margin-bottom: 15px;
+  margin-top: 30px;
+  text-align: center;
+  font-family: metropolis-bold;
+  word-break: break-word; /* Ensure long names wrap */
+}
+
+.detail-description {
+  color: inherit;
+  margin-bottom: 20px;
+  font-size: 1em;
+  line-height: 1.7;
+  text-align: center; /* Center description */
+  width: 90%; /* Adjust width for description */
+  max-width: 700px; /* Max width for readability */
+  font-family: metropolis-reg;
+}
+
+/* NEW: Facilitator & Event Type Wrapper */
+.facilitator-event-type-wrapper {
+  display: flex;
+  justify-content: center; /* Center the two labels */
+  align-items: center;
+  width: 100%; /* Take full width */
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  gap: 15px; /* Space between labels */
+  margin-bottom: 20px;
+}
+
+.facilitator-label,
+.event-type-label {
+  padding: 5px 15px; /* Adjust padding */
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: metropolis-bold;
+  text-align: center; /* Center text within labels */
+  white-space: nowrap; /* Prevent breaking on small screens */
+}
+
+.facilitator-label {
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.2
+  ); /* Slightly transparent white background */
+  color: white;
+}
+
+.event-type-label {
+  background-color: #f2ec26;
+  color: #212121;
+}
+
+/* Styling for the Bootstrap grid content */
+.event-info-grid .row {
+  margin-bottom: 10px; /* Space between rows */
+}
+
+.event-info-grid .col-12,
+.event-info-grid .col-sm-6,
+.event-info-grid .col-md-4 {
+  padding: 0.5em 0; /* Adjust padding for inner alignment */
+  font-family: metropolis-semi;
+  font-size: 1em;
+  color: white;
+  /* Remove text-align: right on span, use justify-content on col for alignment */
+}
+
+.event-info-grid strong {
+  margin-right: 0.5em;
+  flex-shrink: 0; /* Prevent strong from shrinking */
+}
+
+.event-info-grid span {
+  flex-grow: 1;
+  text-align: right; /* Align values to the right within their column */
+  word-break: break-word; /* Allow long values to wrap */
+}
+
+/* Specific adjustments for date/time to ensure space between values */
+.event-info-grid .col-md-4 span {
+  white-space: normal; /* Allow date range to wrap if needed */
+}
+
+.confirm-button {
+  background-color: #f2ec26;
+  color: #212121;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 1em; /* Already 1em, keep it */
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: background-color 0.3s ease, transform 0.3s ease,
+    box-shadow 0.3s ease, border 0.3s ease, backdrop-filter 0.3s ease;
+  font-family: metropolis-semi;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  margin-top: 2em; /* Add some space above the button */
+}
+
+.confirm-button:hover {
+  background-color: #151195;
+  color: #ffff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+#text-container{
+  display:flex;
+  flex-direction:row;
+  height: fit-content;
+  width:100%;
+  font-family: metropolis-reg;
+  justify-content: center;
+  align-items:center;
+  text-align:center;
+  margin:0 auto;
+}
+ #start-container,#end-container,#date-container {
+  display: flex;
+  font-size: 0.9rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;;
+  gap: 1em;
+  margin-top: 1em;
+}
+#date-container, #venue-container,#seats-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+}
+#starttime-label,
+#endtime-label,
+#date-label {
+  font-family: metropolis-reg;
+  font-size: 1.1rem;
+  color: white;
+  margin-bottom: 0.5em;
+  justify-content: center;
+  text-align:center;
+  align-items: center;
+}
+
+#venue-label,
+#seats-label{
+  font-family: metropolis-reg;
+  font-size: 1rem;
+  color: white;
+  margin-bottom: 0.5em;
+}
+#text-container {
+    display: flex; /* Makes the container a flex container */
+    flex-wrap: wrap; /* Allows items to wrap to the next line on smaller screens */
+    font-size:0.9rem;
+    justify-content: space-between; /* Distributes space evenly between and around items */
+    align-items: flex-start; /* Aligns items to the top of the container */
+    gap: 20px; /* Adds space between the columns/items */
+}
+
+/* Style for the individual info blocks */
+#date-container,
+#start-container,
+#end-container {
+    flex: 1; /* Allows each container to grow and shrink, taking up equal space */
+    min-width: 150px; /* Prevents containers from becoming too narrow */
+    /* Add any other specific styling for these individual blocks, e.g.: */
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center; /* Center content within each block */
+}
+
+/* Style for the labels within each block */
+#date-label,
+#starttime-label,
+#endtime-label {
+    font-size: 0.9em;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9); /* White/light color for labels */
+    margin-bottom: 5px;
+}
+
+/* Style for the actual values */
+#text-container span { /* Target spans directly inside #text-container */
+    font-size: 1.1em;
+    color: #fff; /* White color for values */
+    display: block; /* Ensure the span takes full width to center its text */
+}
+
+/* Style for the small text when time option is 'custom' */
+#firstlayer-container{
+  margin-top: 1em;;
+}
+
+/* Adjustments for Bootstrap's row/col if they interfere */
+/* Your HTML has a `row mb-3` around these, which uses Bootstrap's flex.
+   If you want `#text-container` to control the layout directly, you might remove
+   the `row` and `col` classes from the HTML, or override them.
+   Given your HTML, the `col` classes might take precedence.
+   Let's ensure our `#text-container` overrides Bootstrap if needed. */
+
+/* If the Bootstrap grid `row` is wrapping `#text-container`,
+   you might need to adjust or remove that `row` for this to work as intended */
+/* If `#text-container` IS the `row` with `col` classes, modify it as such: */
+.event-info-grid .row.mb-3 { /* Assuming this is the `row` wrapper for date/time */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px; /* Keep consistent spacing */
+}
+
+/* Then style the direct children of that row to be the "blocks" */
+.event-info-grid .row.mb-3 > .col-12 { /* Target columns directly in this row */
+    display: flex; /* Make the column itself a flex container */
+    flex-direction: column; /* Stack label and value vertically */
+    justify-content: center; /* Center vertically if space allows */
+    align-items: center; /* Center horizontally */
+    flex: 1; /* Allow columns to take equal space */
+    min-width: 150px; /* Prevent shrinking too much */
+    padding: 10px 0; /* Adjust padding if needed, Bootstrap already has padding */
+    border-radius: 8px;
+}
+
+/* Further refinements for Bootstrap's column content */
+.event-info-grid .row.mb-3 > .col-12 strong {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+    margin-bottom: 5px; /* Space between label and value */
+}
+
+.event-info-grid .row.mb-3 > .col-12 span {
+    color: #fff;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+#btn-prev {
+  position: fixed;
+  z-index: 3;
+}
+#btn-prev i {
+  color: aliceblue;
+}
+#btn-prev {
+  display: flex;
+  flex-direction: flex-start;
+  width: 30%;
+  border: none;
+  margin-left: 4em;
+  margin-top: 4em;
+  background-color: transparent;
+}
+#btn-prev i {
+  font-size: 1rem;
+  border: none;
+  background-color: transparent;
+}
+#see-schedule-container{
+  color:aliceblue;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  width:100%;
+}
+#daily-schedule-header {
+  color: aliceblue;
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1em;
+  font-family: metropolis-bold;
+}
+#content-container{
+  display: flex;
+  gap:3em;
+  flex-direction: row;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  margin:0 auto;
+}
+#sched-containers{
+  font-family: metropolis-reg;
+  display: flex;
+}
+#sched-label{
+  font-family: metropolis-reg;
+  font-size:1rem;
+}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #preview-upper-container {
+    width: 95%;
+    margin-top: 6em; /* Adjust margin for smaller screens */
+  }
+  #preview-lower-container {
+    width: 95%;
+    padding: 20px;
+    height: auto; /* Allow height to adjust based on content */
+  }
+  .preview-title {
+    font-size: 2.2em;
+  }
+  .preview-highlight {
+    font-size: 2.4em;
+  }
+  .detail-description {
+    width: 100%; /* Full width for description on small screens */
+    text-align: left; /* Keep text aligned left for better readability on small screens */
+  }
+  #eventname-label {
+    font-size: 2.2em;
+  }
+  .facilitator-event-type-wrapper {
+    flex-direction: column; /* Stack labels vertically on small screens */
+    gap: 10px;
+  }
+  .facilitator-label,
+  .event-type-label {
+    width: 100%; /* Make them full width when stacked */
+  }
+  .event-info-grid .col-12 {
+    justify-content: flex-start !important; /* Ensure content aligns left when stacking */
+  }
+  .event-info-grid strong {
+    margin-right: 1em; /* Add more space between label and value */
+  }
+  .event-info-grid span {
+    text-align: left; /* Align values to the left on small screens */
+  }
+}
+
+@media (max-width: 576px) {
+  .preview-title {
+    font-size: 1.8em;
+  }
+  .preview-highlight {
+    font-size: 2em;
+  }
+  #eventname-label {
+    font-size: 1.8em;
+  }
+}

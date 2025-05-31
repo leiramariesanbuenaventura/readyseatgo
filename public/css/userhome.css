@@ -1,0 +1,428 @@
+/* Fonts Start */
+@font-face {
+    font-family: metropolis-blackitalic;
+    src: url(fonts/metropolis.black-italic.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-black;
+    src: url(fonts/metropolis.black.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-bold;
+    src: url(fonts/metropolis.bold.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-light;
+    src: url(fonts/metropolis.light.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-extrabold;
+    src: url(fonts/metropolis.extra-bold.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-reg;
+    src: url(fonts/metropolis.regular.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-semi;
+    src: url(fonts/metropolis.semi-bold.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-semiitalic;
+    src: url(fonts/metropolis.semi-bold-italic.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-regitalic;
+    src: url(fonts/metropolis.regular-italic.otf) format('opentype');
+}
+/* Fonts End */
+
+#user-home-container{
+    background-image: url(images/userhome-bg.svg);
+    background-size:cover;
+    height: 100vh;
+}
+#user-text-content,
+#carousel-home-textcontent{
+    position: absolute;
+    top: 58%; 
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    width: 100%; 
+    height: auto; 
+    text-align: center;
+}
+
+#carousel-home-textcontent{
+    top: 50%; 
+    text-align: start;
+    justify-content: start;
+    padding-left:20em;
+    padding-top: 3em;
+    padding-bottom: 3em;
+    height: fit-content; 
+    color:aliceblue;
+}
+
+#carousel-homevenue-textcontent{
+    position: absolute;
+    top: 58%; 
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    width: 40%; 
+    height: auto; 
+    text-align: center;
+    justify-content: center;
+    color:aliceblue;
+}
+#carousel-homevenue1-textcontent{
+    position: absolute;
+    top: 58%; 
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    width: 100%; 
+    height: auto; 
+    text-align: center;
+    justify-content: center;
+    color:aliceblue;
+}
+#carousel-home-p1-header
+{
+    width: 100%;
+    line-height: 0.9;
+    font-family:metropolis-black;
+    font-size: 3rem;
+}
+#carousel-home-p1-subheader
+{
+    width: 100%;
+    line-height: 0.9;
+    margin-top: 1em;
+    margin-bottom: 1em;
+    font-family:metropolis-semiitalic;
+    font-size: 1.3rem;
+}
+#carousel-home-p1-desc
+{
+    width: 35%;
+    line-height:1;
+    font-family: metropolis-light;
+    font-size: 0.9rem;
+}
+#carousel-home-p2-header
+{
+    color:#020047;
+    width: 100%;
+    line-height: 0.7;
+    font-family: metropolis-extrabold;
+    font-size: 5rem;
+}
+#carousel-homevenue-p2-header
+{
+    color:aliceblue;
+    width: 100%;
+    font-family: metropolis-bold;
+    font-size: 4rem;
+}
+#carousel-homevenue-p2-subheader
+{
+    color:aliceblue;
+    width: 100%;
+    line-height: 1;
+    padding:0.8em 0 0;
+    margin-top: 1em;
+    font-family: metropolis-semiitalic;
+    font-size: 1.3rem;
+}
+#carousel-homevenue-p2-header
+{
+    color:aliceblue;
+    width: 100%;
+    line-height: 0.7;
+    font-family: metropolis-bold;
+    font-size: 4rem;
+}
+#carousel-home-p2-subheader
+{
+    color:#020047;
+    width: 100%;
+    line-height: 0.9;
+    padding:0.5em 0 0.5em;
+    margin-top: 1em;
+    margin-bottom: 1em;
+    font-family: metropolis-semiitalic;
+    font-size: 1.3rem;
+}
+#carousel-home-p2-desc
+{
+    width: 100%;
+    color:#020047;
+    line-height:1;
+    font-family: metropolis-light;
+    text-align: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+#btn-seat-reservation-shortcut,
+#btn-about-shortcut
+{
+    background-color: #F2EC26;
+    color: #020047;
+    border-radius:20px;
+    border:none;
+    padding:0.9em 1.4rem 0.9em;
+    font-size: 0.8rem;
+    font-family: metropolis-light;
+}
+#btn-seat-reservation-shortcut:hover,
+#btn-about-shortcut:hover
+{
+    color: aliceblue;
+    background-color: #020047;
+    border:0.3px solid aliceblue;
+    font-family: metropolis-semi;
+}
+#sec-text-layer,#first-text-layer{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    gap:0.9em;
+    padding:0;
+    margin:0;
+}
+#user-text-content h5 {
+    margin: 0.1rem 0; /* Small vertical spacing */
+    line-height: 1; /* Reduces line height */
+}
+#your-text,#hassle-text{
+    font-family:metropolis-semi;
+    font-size: 4.5rem;
+    letter-spacing: -4px;
+}
+#short-text,#to-text,#seat-text{
+    font-family:metropolis-extrabold;
+    letter-spacing: -4px;
+    font-size: 4.5rem;
+}
+#miss-spot,
+#few-clicks,
+#event-journey,
+#umak-upat,
+#umak-audi,
+#umak-multi,
+#umak-venue {
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+    max-height: 100vh;
+    min-height: 300px;
+    padding: 0;
+    margin: 0;
+    display: block;
+}
+
+
+@media only screen and (max-width: 1420px) {    
+    #miss-spot,
+    #few-clicks,
+    #event-journey,
+    #umak-upat,
+    #umak-audi,
+    #umak-multi,
+    #umak-venue 
+    {
+    height: 60vh;
+    }
+    .carousel-caption.d-none.d-md-block {
+        display: block !important;
+        opacity: 1 !important;
+    }
+
+     .carousel-caption {
+        display: block !important;
+        position: relative;
+        transform: none;
+        width: 100%;
+        padding: 1rem;
+        background-color: transparent;
+    }
+
+    #carousel-home-textcontent {
+        padding-left: 1em !important;
+        padding-right: 1em !important;
+        text-align: center !important;
+        width: 70%;
+    }
+    #carousel-homevenue-textcontent{
+        margin:0;
+        padding:0;
+        width: 90%;
+    } 
+
+    #carousel-home-p1-desc{
+        text-align: center !important;
+        font-size: 0.5rem;
+        width: 100%;
+        margin-bottom: 5em;
+    }
+    #carousel-home-p1-header{
+        font-family: metropolis-extrabold;
+        margin-top: 0.7em;
+        font-size: 3rem;
+    }
+    #carousel-home-p1-subheader{
+        margin-bottom: 1em;
+        font-family: metropolis-semiitalic;
+        font-size: 1rem;
+    }
+    #carousel-home-p2-desc{
+        text-align: center !important;
+        font-size: 0.3rem;
+        width: 100%;
+        margin-bottom: 1em;
+        margin-top: 0;
+    }
+    #carousel-home-p2-header{
+        font-family: metropolis-extrabold;
+        margin:0;
+        padding:0;
+        font-size: 3.5rem;
+    }
+    #carousel-homevenue-p2-header{
+        line-height: 1;
+        font-size: 2.7rem;
+    }
+    #carousel-home-p2-subheader{
+        margin-bottom: 0em;
+        font-size: 1rem;
+    }
+
+    #account-profile,#account-name {
+        display:none;
+    }
+
+    #user-home-container{
+        background-image: url(images/userhome-bg-plain.svg);
+        background-size:cover;
+        height: 100vh;
+    }    
+    #sec-text-layer,#first-text-layer,#seat-text{
+        color: aliceblue;
+        font-size:4rem;
+        letter-spacing: 0;
+        z-index: 1000;
+    }
+
+    #your-text,#hassle-text{
+        font-size:4rem;
+        letter-spacing: -4px;
+    }
+    #first-text-layer,#sec-text-layer{
+        gap:0.3em;
+    }
+    #short-text,#to-text,#seat-text{
+        letter-spacing: -4px;
+        font-size:4rem;
+    }   
+}
+@media (min-width: 1050px) and (max-width: 1419px) {
+    .nav-item {
+        padding: 0.4em 1.2em;
+    }
+    
+    #carousel-home-textcontent {
+        padding-left: 15em !important;
+    }
+}
+
+@media only screen and (max-width: 576px) {
+    .carousel-caption.d-none.d-md-block {
+        display: block !important;
+        opacity: 1 !important;
+    }
+
+    .carousel-caption {
+        display: block !important;
+        position: relative;
+        transform: none;
+        width: 100%;
+        padding: 1rem;
+        background-color: transparent;
+    }
+
+    #carousel-home-textcontent {
+        margin:0;
+        padding:0;
+        padding-left: 1em !important;
+        padding-right: 1em !important;
+        text-align: center !important;
+        width: 85%;
+    }
+
+    #carousel-homevenue-textcontent{
+        margin:0;
+        padding:0;
+        width: 90%;
+    } 
+    #carousel-home-p1-desc{
+        text-align: center !important;
+        text-align: justify;
+        font-size: 0.3rem;
+        width: 100%;
+        margin-bottom: 5em;
+    }
+    #carousel-home-p1-header{
+        margin-top: 0.7em;
+        font-size: 2.5rem;
+    }
+    #carousel-home-p1-subheader{
+        margin-bottom: 1em;
+        font-family: metropolis-semiitalic;
+        font-size: 1rem;
+    }
+    #carousel-home-p2-desc{
+        text-align: center !important;
+        font-size: 0.3rem;
+        width: 100%;
+        margin-bottom: 1em;
+        margin-top: 0;
+    }
+    #carousel-home-p2-header{
+        font-family: metropolis-extrabold;
+        margin:0;
+        padding:0;
+        font-size: 3rem;
+    }
+    #carousel-homevenue-p2-header{
+        line-height: 1;
+        font-size: 2.7rem;
+    }
+    #account-profile,#account-name {
+        display:none;
+    }
+    #user-home-container{
+        background-image: url(images/userhome-bg-plain.svg);
+        background-size:cover;
+        height: 100vh;
+    }    
+    #sec-text-layer,#first-text-layer,#seat-text{
+        color: aliceblue;
+        font-size:3.5rem;
+        letter-spacing: 0;
+        z-index: 1000;
+    }
+    #your-text,#hassle-text{
+        font-size:3.5rem;
+        letter-spacing: -4px;
+    }
+    #first-text-layer,#sec-text-layer{
+        gap:0.3em;
+    }
+    #short-text,#to-text,#seat-text{
+        letter-spacing: -4px;
+        font-size:3.5rem;
+    }   
+}

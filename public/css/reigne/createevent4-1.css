@@ -1,0 +1,285 @@
+/*--------------------------------------------------*/
+/* FONTS                                            */
+/*--------------------------------------------------*/
+
+/* Extra Bold Font */
+@font-face {
+    font-family: metropolis-extrabold;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.extra-bold.otf') format('truetype');
+    font-weight: 800; /* Extra Bold */
+    font-style: normal;
+}
+
+/* Regular Font */
+@font-face {
+    font-family: metropolis-regular;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.regular.otf') format('truetype');
+}
+
+/* Bold Font */
+@font-face {
+    font-family: metropolis-bold;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.bold.otf') format('truetype');
+}
+
+/* Semi-Bold Font */
+@font-face {
+    font-family: metropolis-semibold;
+    src: url('http://localhost/ready_seat_go/fonts/metropolis.semi-bold.otf') format('truetype'); /* Replace with the actual path to your semi-bold font file */
+    font-weight: 600; /* Semi Bold */
+    font-style: normal;
+}
+
+/*--------------------------------------------------*/
+/* USER ACCOUNT SECTION                               */
+/*--------------------------------------------------*/
+
+#useraccount-section {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch; /* Ensure children stretch to the height of the parent */
+    justify-content: start;
+    min-height: 100vh; /* Use min-height to ensure it covers the viewport */
+    background-image: url(http://localhost/ready_seat_go/images/admin-preview-bg.svg);
+    background-size: cover; /* Use cover to maintain aspect ratio and cover the area */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/*--------------------------------------------------*/
+/* CONTAINERS                                       */
+/*--------------------------------------------------*/
+
+#container1 {
+    display: flex;
+    flex-direction: column;
+    width: 60%;
+    /* background-color: rgb(21, 65, 65); */
+
+}
+
+#first-layer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    width: 100%;
+    height: 30vh; /* Adjusted height to accommodate the third layer */
+    overflow: hidden;
+}
+
+#first-layer-container {
+    padding-left: 2em;
+    padding-bottom: 2em;
+    width: 80%;
+    box-sizing: border-box;
+    /* background-color: #F2EC26; */
+    align-items: flex-start;
+}
+
+#first-layer-container p {
+    margin-bottom: 0.5em;
+    color: #0E163E;
+    font-family: metropolis-regular; /* Use a readable font */
+    font-size: 1.2em; /* Adjust font size as needed */
+}
+
+#first-layer-container strong {
+    font-family: metropolis-semibold; /* Use a slightly bolder font for labels */
+}
+
+#preview-title,
+#preview-subtitle {
+    margin: 0; /* Reset default margins */
+}
+
+#second-layer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+    width: 100%;
+    height: 50vh; /* Adjusted height to accommodate the third layer */
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+    /* background-color: rgb(94, 27, 118); */
+    padding: 2em;
+    font-family: metropolis-regular;
+    font-size: 1.2em;
+    color: #0E163E;
+}
+
+#second-layer-container {
+    background-color: transparent; /* Make background transparent */
+    color: #0E163E;
+    height: 100%;
+    width: 70%;
+    padding: 2em;
+    box-sizing: border-box;
+    /* background-color: cornflowerblue; */
+}
+
+#second-layer-container p {
+    margin-bottom: 1em;
+    background-color: transparent;
+    color: #0E163E;
+
+}
+
+#second-layer-container strong {
+    font-family: metropolis-semibold;
+}
+
+/* Third Layer for Buttons */
+#third-layer {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center buttons horizontally */
+    justify-content: center; /* Center buttons vertically */
+    width: 100%;
+    height: 20vh; /* Adjust height as needed */
+    padding: 1em;
+    box-sizing: border-box;
+    /* background-color: lightcoral; */
+}
+
+#third-layer-container {
+    display: flex;
+    gap: 1em; /* Space between buttons */
+}
+
+
+
+.confirm-button,
+.back-button {
+    background-color: #FFFFFF;
+    border: 2px solid #000068;
+    color: #0E163E;
+    font-family: 'metropolis-bold';
+    font-size: 1em;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 10em;
+    height: 2em;
+    /* position: absolute; /* Remove absolute positioning */
+    margin: 0; /* Reset margin */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.confirm-button:hover,
+.back-button:hover {
+    background-color: #000068;
+    color: #d5d5d5;
+    outline: none;}
+
+
+
+    .confirm-button:focus,
+    .back-button:focus  {
+        background-color: #000068;
+        color: white;
+        outline: none; /* Remove default focus outline if you want a custom one */
+    }
+
+.back-button {
+    background-color: #0A68B6; /* Example back button color */
+}
+
+.back-button:hover {
+    background-color: #0A68B6;
+}
+
+/* Right side container */
+#container2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 40%;
+    /* background-color: aqua; */
+}
+
+#first-layer2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 60%;
+    height: 40vh;
+    overflow: hidden;
+}
+
+#first-layer2-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2em;
+    width: 60%;
+    height: 60%;
+    box-sizing: border-box;
+    /* background-color: #F2EC26; */
+}
+
+#second-layer2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+    height: 60%;
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+    /* background-color: rgb(81, 42, 200); */
+    padding: 2em;
+    font-family: metropolis-regular;
+    font-size: 1.2em;
+    color: #0E163E;
+}
+
+#second-layer2-container {
+    background-color: transparent; /* Make background transparent */
+    color: #0E163E;
+    height: 100%;
+    width: 70%;
+    padding: 2em;
+    box-sizing: border-box;
+    /* background-color: cornflowerblue; */
+
+}
+
+
+#second-layer2-container p {
+    margin-bottom: 1em;
+    background-color: transparent; /* Make background transparent */
+    color: #0E163E;
+
+}
+
+#second-layer2-container strong {
+    font-family: metropolis-semibold;
+}
+
+/*--------------------------------------------------*/
+/* HEADER                                           */
+/*--------------------------------------------------*/
+
+#preview-title {
+    font-family: metropolis-extrabold;
+    font-size: 4em;
+    color: #0E163E;
+    margin: 0;
+    align-items: start;
+}
+
+#preview-subtitle {
+    font-family: metropolis-regular;
+    font-size: 1em;
+    color: #0E163E;
+    margin-top: 0.5em;
+}
+
+/*--------------------------------------------------*/
+/* BUTTONS (Moved to the Third Layer Styles)          */
+/*--------------------------------------------------*/

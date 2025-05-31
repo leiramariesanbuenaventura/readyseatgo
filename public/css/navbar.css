@@ -1,0 +1,198 @@
+/* Fonts Start */
+@font-face {
+    font-family: metropolis-blackitalic;
+    src: url(fonts/metropolis.black-italic.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-black;
+    src: url(fonts/metropolis.black.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-bold;
+    src: url(fonts/metropolis.bold.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-light;
+    src: url(fonts/metropolis.light.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-extrabold;
+    src: url(fonts/metropolis.extra-bold.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-reg;
+    src: url(fonts/metropolis.regular.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-semi;
+    src: url(fonts/metropolis.semi-bold.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-semiitalic;
+    src: url(fonts/metropolis.semi-bold-italic.otf) format('opentype');
+}
+@font-face {
+    font-family: metropolis-regitalic;
+    src: url(fonts/metropolis.regular-italic.otf) format('opentype');
+}
+/* Base Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:metropolis-reg;
+  font-size:0.9rem;
+}
+
+/* Navbar Layout */
+.custom-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.5rem;
+  background: rgba(2, 0, 71, 0.3); /* translucent dark blue */
+  backdrop-filter: blur(12px); /* strong blur for glass effect */
+  -webkit-backdrop-filter: blur(12px); /* Safari support */
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0 0 1rem 1rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo */
+#rsg-image-logo {
+    background-image: url(images/combined-logo.svg);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: block;
+  width: 120px;
+  height: 40px;
+  text-indent: -9999px;
+}
+
+/* Hamburger Button */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+}
+
+/* Navbar Links (center) */
+.navbar-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  gap: 1.5rem;
+}
+
+.navbar-links li a {
+  text-decoration: none;
+  color: rgba(240, 248, 255, 0.85);
+  font-family: metropolis-light;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+  border-radius: 999px;
+}
+
+.navbar-links li a:hover {
+  background-color: #F2EC26;
+  color: #020047;
+  font-family: metropolis-bold;
+}
+
+/* Account Section */
+.navbar-section.account {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#account-profile {
+  background: none;
+  border: none;
+  color: aliceblue;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+#account-name {
+  font-family: metropolis-extrabold;
+  font-size: 1rem;
+  color: aliceblue;
+}
+
+/* Responsive Styles */
+
+/* Small screens */
+@media (max-width: 575px) {
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-links.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background-color: #020047;
+    padding: 1rem 0;
+    margin-top: 0.5rem;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar-section.account {
+    display: none;
+  }
+}
+
+/* Medium screens */
+@media (min-width: 576px) and (max-width: 767px) {
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-links.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background-color: #020047;
+    padding: 1rem 0;
+    margin-top: 0.5rem;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar-section.account {
+    display: flex;
+  }
+}
+
+/* Large screens */
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .navbar-links {
+    display: flex;
+  }
+
+  .navbar-section.account {
+    display: flex;
+  }
+}

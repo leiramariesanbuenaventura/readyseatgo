@@ -1,0 +1,371 @@
+@font-face {
+    font-family: metropolis-blackitalic;
+    src: url(fonts/metropolis.black-italic.otf) format("opentype");
+}
+@font-face {
+    font-family: metropolis-black;
+    src: url(fonts/metropolis.black.otf) format("opentype");
+}
+@font-face {
+    font-family: metropolis-bold;
+    src: url(fonts/metropolis.bold.otf) format("opentype");
+}
+@font-face {
+    font-family: metropolis-light;
+    src: url(fonts/metropolis.light.otf) format("opentype");
+}
+@font-face {
+    font-family: metropolis-extrabold;
+    src: url(fonts/metropolis.extra-bold.otf) format("opentype");
+}
+@font-face {
+    font-family: metropolis-reg;
+    src: url(fonts/metropolis.regular.otf) format("opentype");
+}
+@font-face {
+    font-family: metropolis-semi;
+    src: url(fonts/metropolis.semi-bold.otf) format("opentype");
+}
+@font-face {
+    font-family: metropolis-regitalic;
+    src: url(fonts/metropolis.regular-italic.otf) format("opentype");
+}
+
+* {
+    color: #ffffff;
+}
+
+body {
+    overflow-x: hidden;
+    overflow-y: hidden;
+    padding: 0 !important;
+    margin: 5em;
+}
+#details-static-container,
+#reservation-details-container {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    font-family: metropolis-reg;
+    font-size: 1rem;
+    width: 48%;
+    padding-top: 2em;
+    /* color:aliceblue; */
+}
+#picking-details-container {
+    margin-top: 1em;
+}
+#reservation-content-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-image: url(images/reservation-bg.svg);
+    background-size: cover;
+    padding: 6em;
+    height: 100vh;
+}
+
+#reservation-details-container {
+    padding-left: 6em !important;
+    margin: 2em;
+}
+#details-static-container {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    font-family: metropolis-reg;
+    font-size: 1rem;
+    width: 100%;
+}
+#dropdown-item { /* This ID is on options, not selects, and is duplicated. Will be less effective. */
+    width: 100%;
+    background-color: transparent;
+}
+
+#event-slot, /* These IDs are on options, not selects, and are duplicated. */
+#time-slot-1,
+#time-slot-2,
+#date-slot-1,
+#date-slot-2 {
+    font-family: metropolis-reg;
+    font-size: 0.9rem;
+    color: aliceblue;
+}
+
+/* Applying styles to the newly designated unique IDs */
+#dropdown-date-slot,
+#dropdown-time-slot {
+    width: 100%; /* Take up 100% of their parent .dropdown wrapper */
+    padding: 0.7em 1.1em;
+    border-radius: 0.5em;
+    font-size: 0.9rem;
+    background: transparent;
+    color: aliceblue;
+    border: 1px solid #FFFFFF; /* Added border back */
+    box-sizing: border-box; /* Ensure padding and border are included in width */
+    -webkit-appearance: none; /* Remove default browser styling */
+    -moz-appearance: none;
+    appearance: none;
+    /* Optional: Custom arrow for selects if appearance:none is used */
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 0.7em top 50%, 0 0;
+    background-size: 0.65em auto, 100%;
+}
+
+#dropdown-event-selector { /* Original dropdown-type1, now with correct ID */
+    width: 84%; /* Specific width for this dropdown */
+    padding: 0.7em 1.1em;
+    border-radius: 0.5em;
+    font-size: 0.9rem;
+    background: transparent;
+    color: aliceblue;
+    border: 1px solid #FFFFFF; /* Added border back */
+    box-sizing: border-box; /* Ensure padding and border are included in width */
+    -webkit-appearance: none; /* Remove default browser styling */
+    -moz-appearance: none;
+    appearance: none;
+    /* Optional: Custom arrow for selects if appearance:none is used */
+    background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 0.7em top 50%, 0 0;
+    background-size: 0.65em auto, 100%;
+}
+
+/* Styles for options inside the select boxes */
+#dropdown-date-slot option,
+#dropdown-time-slot option,
+#dropdown-event-selector option {
+    background-color: #020047;
+    color: aliceblue;
+}
+
+/* Hover effects for the date and time dropdowns */
+#dropdown-date-slot:hover,
+#dropdown-time-slot:hover {
+    border: 1px solid #f2ec26;
+    transition: all 0.3s ease;
+}
+
+/* The .dropdown class, which wraps the selects */
+.dropdown {
+    display: flex;
+    justify-content: center; /* This centers the select within its wrapper if the select is smaller */
+    flex-basis: 48%; /* Each dropdown wrapper takes roughly half the width */
+    flex-grow: 1; /* Allows them to grow if space is available */
+    min-width: 150px; /* Ensures they don't get too small */
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    
+    /* Removed width: 100% directly from .dropdown to allow flex-basis to work */
+    margin: 0;
+    align-items: center;
+    padding: 0;
+    margin-bottom: 0.8em;
+    margin-top: 0em;
+}
+
+#selected-details {
+    display: flex;
+    flex-direction: space-between;
+    gap: 1em;
+    text-align: left;
+    justify-content: center;
+    align-items: left;
+}
+#seat-number-details {
+    flex: 1;
+    font-family: metropolis-semi;
+    color: #23abe6;
+    letter-spacing: -0.5px;
+}
+#seat-number-desc,
+#seat-price-desc {
+    color: #ffffff;
+    font-size: 1rem;
+    font-family: metropolis-extrabold;
+}
+#seat-number-detail-label {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+}
+#seat-price-desc {
+    flex: 1;
+}
+#reservation-chart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    margin-top: 8em;
+    justify-content: center;
+}
+#selection {
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap to the next line on smaller screens */
+    flex-direction: row; /* Arranges items in a row by default */
+    align-items: start;
+    justify-content: space-between; /* Distributes items with space between them */
+    gap: 0.8em; /* Added gap between items */
+    width: 100%; /* Ensure selection container takes full width */
+}
+
+#event-name {
+    font-family: metropolis-extrabold;
+    font-size: 4rem;
+    letter-spacing: -1.2px;
+}
+#venue-name {
+    font-family: metropolis-bold;
+    font-size: 1rem;
+}
+#event-faci,
+#faci {
+    font-family: metropolis-semi;
+    font-size: 1rem;
+}
+#event-price-tag {
+    font-size: 0.7rem;
+    font-family: metropolis-bold;
+    background-color: #f2ec26;
+    color: #020047;
+    border-radius: 1em;
+    margin-top: 1em;
+    margin-bottom: 1em;
+    padding: 0.8em 2em;
+}
+#event-desc {
+    font-size: 0.9rem;
+    text-align: justify;
+    margin-top: 1em;
+}
+#seat-layout-container {
+    width: 100%;
+    padding: 2em;
+}
+#legend-chart {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap; /* Allow wrapping */
+    justify-content: center; /* Center items */
+}
+.legend-chart-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-right: 1em;
+    margin-top: 1em;
+}
+.color-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 20%;
+}
+
+.legend-label {
+    font-family: metropolis-reg;
+    font-size: 0.8rem;
+    margin: 0;
+    margin-right: 5px;
+}
+#seat-note {
+    font-family: metropolis-reg;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.327);
+    margin-top: 2em;
+    margin-bottom: 2em;
+    text-align: center;
+}
+#btn-reserve-container {
+    display: Flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+#btn-reserve-seat {
+    align-items: center;
+    background-color: #f2ec26;
+    color: #020047;
+    border: none;
+    padding: 15px 40px;
+    width: 60%;
+    border-radius: 30px;
+    font-family: metropolis-reg;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+#btn-reserve-seat:hover {
+    background-color: #23abe6;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #08a3e694;
+}
+
+@media only screen and (max-width: 768px) {
+    #reservation-content-container {
+        flex-direction: column;
+        height: auto;
+        padding: 1.5em 1em;
+    }
+
+    #reservation-details-container,
+    #reservation-chart-container {
+        width: 100%;
+        padding: 1em 1em;
+        margin: 0;
+    }
+
+    #details-static-container {
+        padding-left: 0;
+        padding-top: 0;
+    }
+
+    #picking-details-container {
+        padding-left: 0;
+    }
+
+    #event-name {
+        font-size: 2rem;
+    }
+
+    #event-desc {
+        font-size: 0.9rem;
+    }
+
+    #btn-reserve-seat {
+        width: 100%;
+    }
+
+    /* Adjust dropdowns for mobile: stack them */
+    #selection {
+        flex-direction: column; /* Stack dropdowns vertically on small screens */
+        align-items: center; /* Center them when stacked */
+        gap: 0.8em;
+    }
+    .dropdown {
+        width: 100%; /* Make each dropdown wrapper take full width when stacked */
+        flex-basis: auto; /* Reset flex-basis for stacking */
+        min-width: unset; /* Remove min-width to allow full width on small screens */
+    }
+    #dropdown-date-slot,
+    #dropdown-time-slot,
+    #dropdown-event-selector { /* Ensure selects themselves also take full width */
+        width: 100%;
+    }
+}
+@media only screen and (max-width: 576px) {
+    #reservation-details-container {
+        padding: 3em;
+        margin: 0;
+        margin-top: 2em;
+    }
+
+    #event-price-tag {
+        font-size: 0.6rem;
+        border-radius: 1em;
+        padding: 0.6em 2em;
+    }
+}
