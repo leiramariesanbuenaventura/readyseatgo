@@ -24,7 +24,7 @@
                 <div id="layer-label">
                     <h5 id="ongoing-res-label">Attendee List</h5>
                     <div class="status-dropdown-wrapper">
-                        <button class="status-tag" id="statusDropdownBtn">
+                        <!-- <button class="status-tag" id="statusDropdownBtn">
                             <span id="selected-status">Active</span>
                             <svg class="dropdown-icon" width="12" height="12" viewBox="0 0 20 20" fill="none">
                                 <path d="M5 7L10 12L15 7" stroke="#333" stroke-width="2" stroke-linecap="round" />
@@ -33,7 +33,7 @@
                         <ul class="status-options" id="statusOptions">
                             <li data-status="Active">Active</li>
                             <li data-status="Blocked">Blocked</li>
-                        </ul>
+                        </ul> -->
                     </div>
                 </div>
 
