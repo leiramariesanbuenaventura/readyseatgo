@@ -8,6 +8,13 @@
     <link rel="icon" href="<?= base_url('public/css/images/web-logo.svg') ?>" type="image/svg">
     <link rel="stylesheet" href="<?= base_url('public/css/account.css') ?>">
     <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+
+    <style>
+        #btn-container{
+            padding:5em;
+            padding-left:0;
+        }
+    </style>
 </head>
 
 <body>
@@ -117,7 +124,9 @@
                         <p class="no-reservations">No reservations found.</p>
                     <?php endif; ?>
                 </div>
-                <button id="logout-btn">Logout</button>
+                <div id="btn-container">
+                    <button id="logout-btn">Logout</button>
+                </div>
             </div>
             </div>
         </section>

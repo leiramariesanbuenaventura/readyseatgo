@@ -164,8 +164,8 @@
                     <h5 id="dashboard-events-label">Events Created</h5>
                     <div id="sort">
                         <select name="sort-type" id="dropdown-type" aria-label="Sort events by">
-                            <option value="alphabetical" class="form-control form-control-lg" id="dropdown-item">A - Z</option>
-                            <option value="newest" class="form-control form-control-lg" id="dropdown-item">Newest - Oldest</option>
+                            <option value="alphabetical" class="form-control form-control-lg" <?= ($sortBy === 'alphabetical' ? 'selected' : '') ?>>A - Z</option>
+                            <option value="newest" class="form-control form-control-lg" <?= ($sortBy === 'newest' ? 'selected' : '') ?>>Newest - Oldest</option>
                         </select>
                     </div>
                 </div>
@@ -183,7 +183,7 @@
                                         <a href="<?= base_url('AdminController/viewVenue/' . esc($event['main_event_identifier']) . '?id=' . esc($event['id'])) ?>" class="card-link"> 
                                             <div class="card"
                                                 <?php if ($posterExists): ?>
-                                                style="background-image: linear-gradient(rgba(5, 0, 20, 0.5), rgba(0, 0, 0, 0.5)), url('<?= base_url($posterPath) ?>');  border:none; background-size: cover;background-position: center;"
+                                                style="background-image: linear-gradient(rgba(5, 0, 20, 0.5), rgba(0, 0, 0, 0.5)), url('<?= base_url($posterPath) ?>'); border:none; background-size: cover;background-position: center;"
                                                 <?php endif; ?>></div>
                                             <div class="card-content">
                                                 <h3><?= esc($event['event_name']) ?></h3>
@@ -250,16 +250,12 @@
         }
     });
 
+    // IMPORTANT: Consolidate all DOMContentLoaded logic into ONE block
     document.addEventListener("DOMContentLoaded", function() {
         // Update quick figures with dynamic data from controller
         document.getElementById('count-upcoming').textContent = '<?= $upcomingCount ?? 0 ?>';
-        document.getElementById('count-pending').textContent = '<?= $ongoingCount ?? 0 ?>'; // "Pending Events" label currently maps to Ongoing count
-        document.getElementById('count-concluded').textContent = '<?= $concludedCount ?? 0 ?>'; // Added a specific ID for concluded count for clarity
-
-        // You might want to rename the labels for clarity in your HTML
-        // For example, change <h3 id="lbl-pending">Pending Events</h3> to <h3 id="lbl-ongoing-events">Ongoing Events</h3>
-        // and <h3 id="lbl-ongoing">Ongoing Events</h3> to <h3 id="lbl-concluded-events">Concluded Events</h3>
-        // The original HTML is retained for minimal changes to existing IDs, but a visual/logical re-evaluation might be beneficial.
+        document.getElementById('count-pending').textContent = '<?= $ongoingCount ?? 0 ?>';
+        document.getElementById('count-concluded').textContent = '<?= $concludedCount ?? 0 ?>';
 
         // Placeholder for calendar and search functionality (from original HTML/JS)
         const calendarDates = document.getElementById('calendar-dates');
@@ -306,7 +302,6 @@
                 });
             }
 
-
             // Add blank days for padding
             for (let i = 0; i < startDayIndex; i++) {
                 const blankDiv = document.createElement('div');
@@ -329,7 +324,6 @@
                 if (day === selectedDay && currentMonth === new Date().getMonth() && currentYear === new Date().getFullYear()) {
                     dayDiv.classList.add('selected'); // Highlight selected day
                 }
-
 
                 dayDiv.addEventListener('click', () => {
                     // Remove 'selected' from previously selected day
@@ -386,6 +380,33 @@
                 }
             });
         });
+
+        // --- SORTING DROPDOWN LOGIC (now correctly placed) ---
+        const dropdown = document.getElementById('dropdown-type');
+
+        dropdown.addEventListener('change', function() {
+            const selectedSort = this.value; // Get the selected value (e.g., 'alphabetical', 'newest')
+
+            // Get current URL and its parameters
+            const url = new URL(window.location.href);
+            const params = url.searchParams;
+
+            // Update or add the 'sort_by' parameter
+            params.set('sort_by', selectedSort);
+
+            // Retain the 'search' parameter if it exists from your PHP controller
+            // The value of $searchQuery comes from the controller's index method
+            const currentSearchQuery = "<?= esc($searchQuery) ?>";
+            if (currentSearchQuery) {
+                params.set('search', currentSearchQuery);
+            } else {
+                params.delete('search'); // Remove if it was empty from previous load
+            }
+
+            // Navigate to the new URL
+            window.location.href = url.toString();
+        });
+        // --- END SORTING DROPDOWN LOGIC ---
     });
 </script>
 

@@ -10,7 +10,7 @@
     <section id="useraccount-section">
         <section class="container-1">
             <div class="layer1-text">
-                <div class="title-lbl">Account Control</div>
+                <div class="title-lbl">Account<br>Control</div>
                 <div class="stats-lbl">
                     <div class="activeacc-value"><?= esc($activeAccountsCount ?? 0) ?></div>
                     <div class="activeacc-lbl">Active Accounts</div>

@@ -257,8 +257,8 @@ class DashboardController extends BaseController
                 // Check if the current user has already reserved for *any* slot within this main event
                 if ($loggedInUsername) {
                     $userExistingReservation = $this->reservationModel->where('username', $loggedInUsername)
-                        ->whereIn('evnt_id', array_column($eventSlots, 'id')) // Check against all slots of this main event
-                        ->first();
+                                                                        ->whereIn('evnt_id', array_column($eventSlots, 'id')) // Check against all slots of this main event
+                                                                        ->first();
                     if ($userExistingReservation) {
                         $hasUserReservedCurrentEvent = true;
                         $currentUserReservedSeat = $userExistingReservation['seat_num'];
@@ -631,7 +631,7 @@ class DashboardController extends BaseController
         return view('fe_about', $details);
     }
 
-    public function account()
+     public function account()
     {
         $loggedInUsername = session()->get('username');
         $userDetails = null;
@@ -708,7 +708,7 @@ class DashboardController extends BaseController
                 }
 
                 if (!empty($userReservations)) {
-                    usort($userReservations, function ($a, $b) use ($now) {
+                    usort($userReservations, function($a, $b) use ($now) {
                         $statusOrder = ['upcoming' => 1, 'ongoing' => 2, 'attended' => 3, 'missed' => 4];
                         $a_status_val = $statusOrder[strtolower($a['display_status'])] ?? 99;
                         $b_status_val = $statusOrder[strtolower($b['display_status'])] ?? 99;
