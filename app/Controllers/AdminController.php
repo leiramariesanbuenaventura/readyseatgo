@@ -494,12 +494,50 @@ class AdminController extends BaseController
         return view('fe_adminaccount', $details);
     }
 
-    public function adminAccount()
+        public function adminAccount()
     {
-        $details = [
-            "PageTitle" => "Admin Profile"
+        // Ensure the session service is loaded if not globally available
+        $session = \Config\Services::session();
+
+        // 1. Get the current logged-in user's ID from the session.
+        // Assuming you store 'user_id' in the session upon successful login.
+        // If you store 'username', you can fetch by username instead.
+        $adminId = $session->get('user_id'); // Or 'id', 'username', etc., depending on what you store
+
+        // Check if an admin ID exists in the session
+        if (!$adminId) {
+            // Handle case where admin is not logged in or session ID is missing
+            // Redirect to login or show an error
+            return redirect()->to(base_url('AccountController/login'))->with('error', 'Please log in to view your profile.');
+        }
+
+        // 2. Instantiate your LoginModel
+        $loginModel = new LoginModel();
+
+        // 3. Fetch the admin's details from the database
+        // Use find($adminId) if $adminId is the primary key 'id'
+        $adminDetails = $loginModel->find($adminId);
+
+        // If you're fetching by username or email instead of ID:
+        // $adminDetails = $loginModel->where('username', $session->get('username'))->first();
+        // Or
+        // $adminDetails = $loginModel->where('email', $session->get('email'))->first();
+
+
+        if (!$adminDetails) {
+            // Handle case where user details are not found in the database
+            // This could mean a corrupted session or deleted user
+            return redirect()->to(base_url('AccountController/login'))->with('error', 'Admin profile not found. Please log in again.');
+        }
+
+        // 4. Prepare data to pass to the view
+        $data = [
+            "PageTitle" => "Admin Profile",
+            "admin" => $adminDetails // Pass the fetched admin details to the view
         ];
-        return view('fe_account2', $details);
+
+        // 5. Load the view with the data
+        return view('fe_account2', $data);
     }
 
     public function viewCreate()

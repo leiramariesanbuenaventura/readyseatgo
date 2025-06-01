@@ -295,7 +295,7 @@
 
   <!-- Account -->
   <div class="navbar-section account">
-    <button id="account-profile"><i class="fa-regular fa-circle-user"></i></button>
+    <a id="account-profile" href="<?= base_url('AdminController/adminAccount') ?>"><i class="fa-regular fa-circle-user"></i></a>
     <h5 id="account-name" class="mb-0">
       <?= session()->get('username') ?? 'Guest' ?>
     </h5>
@@ -303,9 +303,7 @@
 </nav>
 
   <script>
-    document.getElementById("account-profile").addEventListener("click", function () {
-      window.location.href = "<?= base_url('AdminController/adminAccount') ?>";
-    });
+    
 
     document.getElementById("mobile-menu").addEventListener("click", function () {
       document.getElementById("navbar-links").classList.toggle("active");
