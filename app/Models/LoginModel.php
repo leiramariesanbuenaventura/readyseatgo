@@ -8,7 +8,7 @@ class LoginModel extends Model
 {
     protected $table = 'login';
     protected $primaryKey = 'id';
-    protected $allowedFields = ['username', 'email', 'password', 'attendee_type', 'first_name', 'surname', 'birthdate', 'gender'];
+    protected $allowedFields = ['username', 'email', 'password', 'attendee_type', 'first_name', 'surname', 'birthdate', 'gender', 'profile_image'];
     protected $returnType = 'array';
-    protected $useTimestamps = false; // Based on your SQL dump, no created_at/updated_at
+    protected $useTimestamps = false;
 }

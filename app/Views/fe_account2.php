@@ -7,10 +7,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="<?= base_url('public/css/images/web-logo.svg') ?>" type="image/svg">
     <link rel="stylesheet" href="<?= base_url('public/css/account.css') ?>">
-
-    <style>
-        /* ... your existing styles ... */
-    </style>
 </head>
 
 <body>
@@ -21,7 +17,7 @@
         <section id="inner-container1">
             <div class="user-info-container">
                 <div class="profile-picture-wrapper">
-                    <img id="profile-pic" src="<?= base_url('public/css/images/default-profile.svg') ?>">
+                    <img id="profile-pic" src="<?= base_url($admin['profile_image'] ?? 'public/css/images/default-profile.svg') ?>">
                     <div class="edit-icon-overlay">
                         <label for="upload-profile">
                             <i class="fas fa-camera"></i>
@@ -89,22 +85,20 @@
             </div>
             <a id="logout-btn" href="<?= base_url('AccountController/login') ?>">Logout</a>
         </section>
-        </section>
+    </section>
     <script>
-document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("DOMContentLoaded", function() {
             const statusBtns = document.querySelectorAll('.status-btn');
             const slider = document.querySelector('.slider-indicator');
 
             statusBtns.forEach((btn, index) => {
                 btn.addEventListener('click', () => {
-                    // Move slider
                     slider.style.transform = `translateX(${index * 100}%)`;
-
-                    // Update selected class
                     statusBtns.forEach(b => b.classList.remove('selected'));
                     btn.classList.add('selected');
                 });
             });
+
             const profilePic = document.getElementById('profile-pic');
             const uploadProfile = document.getElementById('upload-profile');
 
@@ -115,35 +109,46 @@ document.addEventListener("DOMContentLoaded", function() {
                     reader.onload = function(e) {
                         profilePic.src = e.target.result; // Display temporarily
 
-                        // Now, send the image to the server for permanent storage
                         const formData = new FormData();
-                        formData.append('profile_image', file); // 'profile_image' is the field name your server expects
+                        formData.append('profile_image', file);
 
-                        fetch('<?= base_url('your_upload_endpoint') ?>', { // Replace with your actual server endpoint
+                        fetch('<?= base_url('admin/uploadProfileImage') ?>', {
                                 method: 'POST',
+                                // Add headers explicitly
+                                headers: {
+                                    'X-Requested-With': 'XMLHttpRequest' // <--- Add this line
+                                },
                                 body: formData
                             })
                             .then(response => response.json())
                             .then(data => {
                                 if (data.success) {
-                                    // Optionally update the image source with the server's response
                                     if (data.new_image_url) {
                                         profilePic.src = data.new_image_url;
                                     }
                                     alert('Profile picture updated successfully!');
                                 } else {
-                                    alert('Error updating profile picture.');
+                                    let errorMessage = 'Error updating profile picture.';
+                                    if (data.errors) {
+                                        for (const key in data.errors) {
+                                            errorMessage += '\n' + data.errors[key];
+                                        }
+                                    } else if (data.message) {
+                                        errorMessage += '\n' + data.message;
+                                    }
+                                    alert(errorMessage);
                                 }
                             })
                             .catch(error => {
                                 console.error('Error uploading image:', error);
-                                alert('Error uploading image.');
+                                alert('Network error or server unreachable. Please try again.');
                             });
                     }
-                    reader.readAsDataURL(file); // Read for temporary display
+                    reader.readAsDataURL(file);
                 }
             });
-        });    </script>
+        });
+    </script>
     <?= $this->endSection() ?>
     <?= $this->include("partials/footer"); ?>
 

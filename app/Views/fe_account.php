@@ -75,21 +75,21 @@
                     <?php if (!empty($userReservations)): ?>
                         <?php foreach ($userReservations as $reservation): ?>
                             <?php
-                                // Prepare data for displaying in "Reservation Details" section
-                                $displayEventDate = date('F j, Y', strtotime($reservation['event_date']));
-                                $displayStartTime = date('g:i A', strtotime($reservation['start_time']));
-                                $displayEndTime = date('g:i A', strtotime($reservation['end_time']));
+                            // Prepare data for displaying in "Reservation Details" section
+                            $displayEventDate = date('F j, Y', strtotime($reservation['event_date']));
+                            $displayStartTime = date('g:i A', strtotime($reservation['start_time']));
+                            $displayEndTime = date('g:i A', strtotime($reservation['end_time']));
 
-                                // Prepare QR data
-                                $qrData = [
-                                    'reservationCode' => $reservation['reservation_id'],
-                                    'event_id' => $reservation['evnt_id'],
-                                    'event_name' => $reservation['event_name'],
-                                    'seat_id' => $reservation['seat_num'],
-                                    'username' => $reservation['username'],
-                                    'date' => $reservation['event_date'],
-                                    'time' => $reservation['start_time'] . '-' . $reservation['end_time'],
-                                ];
+                            // Prepare QR data
+                            $qrData = [
+                                'reservationCode' => $reservation['reservation_id'],
+                                'event_id' => $reservation['evnt_id'],
+                                'event_name' => $reservation['event_name'],
+                                'seat_id' => $reservation['seat_num'],
+                                'username' => $reservation['username'],
+                                'date' => $reservation['event_date'],
+                                'time' => $reservation['start_time'] . '-' . $reservation['end_time'],
+                            ];
                             ?>
                             <button type="button" class="list-group-item list-group-item-action reservation-item"
                                 data-status="<?= esc(strtolower($reservation['display_status'])) ?>"
@@ -100,8 +100,7 @@
                                 data-event-date="<?= esc($reservation['event_date']) ?>"
                                 data-start-time="<?= esc($reservation['start_time']) ?>"
                                 data-end-time="<?= esc($reservation['end_time']) ?>"
-                                data-qr-data='<?= json_encode($qrData) ?>'
-                            >
+                                data-qr-data='<?= json_encode($qrData) ?>'>
                                 <div id="reservation-list-content-p1">
                                     <div class="res-date-desc">
                                         <span class="res-date"><?= $displayEventDate ?></span>
@@ -143,7 +142,7 @@
                 </div>
             </div>
 
-          <div class="reservation-details">
+            <div class="reservation-details">
                 <div class="detail-header">Reservation Details</div>
 
                 <div class="reservation-subdetails">
@@ -183,10 +182,14 @@
             date.setHours(hours);
             date.setMinutes(minutes);
             date.setSeconds(seconds);
-            return date.toLocaleTimeString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true });
+            return date.toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: 'numeric',
+                hour12: true
+            });
         }
 
-        document.addEventListener("DOMContentLoaded", function () {
+        document.addEventListener("DOMContentLoaded", function() {
             const statusBtns = document.querySelectorAll('.status-btn');
             const slider = document.querySelector('.slider-indicator');
             const reservationItems = document.querySelectorAll('.reservation-item');
@@ -250,7 +253,11 @@
                 detailEventHeader.textContent = eventName;
                 detailEventVenue.textContent = venueType;
                 detailEventDescription.textContent = eventDesc;
-                detailDate.textContent = new Date(eventDate + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                detailDate.textContent = new Date(eventDate + 'T00:00:00').toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
                 detailTime.textContent = `${formatTime(startTime)} to ${formatTime(endTime)}`;
 
                 // Generate QR code
@@ -300,15 +307,15 @@
             }
         });
 
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const profilePic = document.getElementById('profile-pic');
             const uploadProfile = document.getElementById('upload-profile');
 
-            uploadProfile.addEventListener('change', function () {
+            uploadProfile.addEventListener('change', function() {
                 const file = this.files[0];
                 if (file) {
                     const reader = new FileReader();
-                    reader.onload = function (e) {
+                    reader.onload = function(e) {
                         profilePic.src = e.target.result; // Display temporarily
 
                         // Now, send the image to the server for permanent storage
@@ -316,9 +323,9 @@
                         formData.append('profile_image', file); // 'profile_image' is the field name your server expects
 
                         fetch('<?= base_url('your_upload_endpoint') ?>', { // Replace with your actual server endpoint
-                            method: 'POST',
-                            body: formData
-                        })
+                                method: 'POST',
+                                body: formData
+                            })
                             .then(response => response.json())
                             .then(data => {
                                 if (data.success) {
@@ -342,7 +349,7 @@
         });
 
         const logOutButton = document.getElementById('logout-btn');
-        document.getElementById('logout-btn').addEventListener('click', function () {
+        document.getElementById('logout-btn').addEventListener('click', function() {
             window.location.href = "<?= site_url('AccountController/login') ?>";
         })
     </script>
@@ -350,4 +357,5 @@
     <?= $this->include("partials/footer"); ?>
 
 </body>
+
 </html>

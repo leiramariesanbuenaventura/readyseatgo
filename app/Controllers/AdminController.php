@@ -14,8 +14,11 @@ use CodeIgniter\I18n\Time;
 
 class AdminController extends BaseController
 {
+    protected $session;
+
     public function __construct()
     {
+        $this->session = \Config\Services::session();
         helper(['form']);
     }
 
@@ -244,9 +247,9 @@ class AdminController extends BaseController
                 // Update 'reserved' reservations to 'missed' for this specific event ID
                 // The reservation status is an enum with 'reserved', 'attended', 'missed' values
                 $reservationModel->where('evnt_id', $event['id'])
-                                 ->where('status', 'reserved')
-                                 ->set(['status' => 'missed'])
-                                 ->update();
+                    ->where('status', 'reserved')
+                    ->set(['status' => 'missed'])
+                    ->update();
                 log_message('info', "Updated reservations for event ID: {$event['id']} from 'reserved' to 'missed' as event concluded.");
             }
         }
@@ -494,50 +497,149 @@ class AdminController extends BaseController
         return view('fe_adminaccount', $details);
     }
 
-        public function adminAccount()
+    public function adminAccount()
     {
-        // Ensure the session service is loaded if not globally available
-        $session = \Config\Services::session();
+        $loginModel = new LoginModel();
+        $adminId = $this->session->get('user_id');
 
-        // 1. Get the current logged-in user's ID from the session.
-        // Assuming you store 'user_id' in the session upon successful login.
-        // If you store 'username', you can fetch by username instead.
-        $adminId = $session->get('user_id'); // Or 'id', 'username', etc., depending on what you store
-
-        // Check if an admin ID exists in the session
         if (!$adminId) {
-            // Handle case where admin is not logged in or session ID is missing
-            // Redirect to login or show an error
             return redirect()->to(base_url('AccountController/login'))->with('error', 'Please log in to view your profile.');
         }
 
-        // 2. Instantiate your LoginModel
-        $loginModel = new LoginModel();
-
-        // 3. Fetch the admin's details from the database
-        // Use find($adminId) if $adminId is the primary key 'id'
         $adminDetails = $loginModel->find($adminId);
 
-        // If you're fetching by username or email instead of ID:
-        // $adminDetails = $loginModel->where('username', $session->get('username'))->first();
-        // Or
-        // $adminDetails = $loginModel->where('email', $session->get('email'))->first();
-
-
         if (!$adminDetails) {
-            // Handle case where user details are not found in the database
-            // This could mean a corrupted session or deleted user
             return redirect()->to(base_url('AccountController/login'))->with('error', 'Admin profile not found. Please log in again.');
         }
 
-        // 4. Prepare data to pass to the view
         $data = [
             "PageTitle" => "Admin Profile",
-            "admin" => $adminDetails // Pass the fetched admin details to the view
+            "admin" => $adminDetails
         ];
 
-        // 5. Load the view with the data
         return view('fe_account2', $data);
+    }
+
+    public function uploadProfileImage()
+    {
+        $response = [
+            'success' => false,
+            'message' => 'An unknown error occurred.',
+            'errors' => []
+        ];
+
+        // Ensure this is an AJAX request if you want to enforce it
+        if (!$this->request->isAJAX()) {
+            log_message('error', 'Upload Profile Image: Not an AJAX request.');
+            $response['message'] = 'Method Not Allowed (Not an AJAX request).';
+            return $this->response->setStatusCode(405)->setJSON($response);
+        }
+
+        // 1. Validate the file
+        $validationRule = [
+            'profile_image' => [
+                'label' => 'Profile Image',
+                'rules' => 'uploaded[profile_image]|max_size[profile_image,2048]|is_image[profile_image]|mime_in[profile_image,image/jpg,image/jpeg,image/png,image/gif]',
+                'errors' => [
+                    'uploaded' => 'Please upload a profile image.',
+                    'max_size' => 'The image file is too large (max 2MB).', // Increased max size for testing
+                    'is_image' => 'The uploaded file is not a valid image.',
+                    'mime_in' => 'Only JPG, JPEG, PNG, and GIF images are allowed.',
+                ],
+            ],
+        ];
+
+        if (!$this->validate($validationRule)) {
+            $validationErrors = $this->validator->getErrors();
+            log_message('error', 'Upload Profile Image: Validation failed: ' . json_encode($validationErrors));
+            $response['message'] = 'Validation failed.';
+            $response['errors'] = $validationErrors;
+            return $this->response->setJSON($response);
+        }
+
+        $img = $this->request->getFile('profile_image');
+
+        // 2. Check if file is valid and hasn't moved
+        if ($img->isValid() && !$img->hasMoved()) {
+            $newName = $img->getRandomName(); // Generate a random name for the image
+            $uploadPath = FCPATH . 'public/uploads/profile_images/'; // Define upload directory
+
+            // Create the directory if it doesn't exist
+            if (!is_dir($uploadPath)) {
+                log_message('info', 'Upload Profile Image: Creating upload directory: ' . $uploadPath);
+                if (!mkdir($uploadPath, 0777, true)) { // Attempt to create
+                    log_message('error', 'Upload Profile Image: Failed to create directory: ' . $uploadPath);
+                    $response['message'] = 'Failed to create upload directory. Check permissions.';
+                    return $this->response->setJSON($response);
+                }
+            }
+
+            try {
+                $img->move($uploadPath, $newName); // Move the uploaded file
+            } catch (\Exception $e) {
+                log_message('error', 'Upload Profile Image: File move failed: ' . $e->getMessage());
+                $response['message'] = 'Failed to move uploaded file. Check directory permissions.';
+                return $this->response->setJSON($response);
+            }
+
+            $publicFilePath = 'public/uploads/profile_images/' . $newName;
+
+            // 3. Update the user's profile_image in the database
+            $loginModel = new LoginModel();
+            $adminId = $this->session->get('user_id');
+
+            if ($adminId) {
+                $currentAdmin = $loginModel->find($adminId);
+
+                // Delete old profile image if it exists and is not the default
+                if ($currentAdmin && !empty($currentAdmin['profile_image']) && $currentAdmin['profile_image'] !== 'public/css/images/default-profile.svg') {
+                    $oldImagePath = FCPATH . $currentAdmin['profile_image'];
+                    if (file_exists($oldImagePath) && is_file($oldImagePath)) {
+                        try {
+                            unlink($oldImagePath); // Delete the old file
+                            log_message('info', 'Upload Profile Image: Deleted old image: ' . $oldImagePath);
+                        } catch (\Exception $e) {
+                            log_message('error', 'Upload Profile Image: Failed to delete old image: ' . $e->getMessage());
+                            // Continue even if old image deletion fails, as the new one is uploaded
+                        }
+                    }
+                }
+
+                try {
+                    $loginModel->update($adminId, ['profile_image' => $publicFilePath]);
+                    log_message('info', 'Upload Profile Image: Database updated for user ID: ' . $adminId . ' with path: ' . $publicFilePath);
+
+                    // Update session variable immediately to reflect new image path
+                    $sessionData = $this->session->get();
+                    $sessionData['profile_image'] = $publicFilePath;
+                    $this->session->set($sessionData);
+
+                    $response['success'] = true;
+                    $response['message'] = 'Profile picture uploaded successfully!';
+                    $response['new_image_url'] = base_url($publicFilePath);
+                    return $this->response->setJSON($response);
+                } catch (\Exception $e) {
+                    log_message('error', 'Upload Profile Image: Database update failed: ' . $e->getMessage());
+                    $response['message'] = 'Failed to update database with new image path.';
+                    // Optionally, delete the newly uploaded file if database update fails
+                    if (file_exists($uploadPath . $newName)) {
+                        unlink($uploadPath . $newName);
+                        log_message('info', 'Upload Profile Image: Deleted new image due to DB error: ' . $uploadPath . $newName);
+                    }
+                    return $this->response->setJSON($response);
+                }
+            } else {
+                log_message('error', 'Upload Profile Image: User not logged in (session ID missing).');
+                $response['message'] = 'User not logged in or session ID missing.';
+                return $this->response->setJSON($response);
+            }
+        } else {
+            $errorString = $img->getErrorString();
+            $errorCode = $img->getError();
+            log_message('error', 'Upload Profile Image: File upload issues: ' . $errorString . ' (Code: ' . $errorCode . ')');
+            $response['message'] = 'File upload failed: ' . $errorString . '.';
+            return $this->response->setJSON($response);
+        }
     }
 
     public function viewCreate()
@@ -905,9 +1007,9 @@ class AdminController extends BaseController
             // If the status is being set to 'Closed', update 'reserved' reservations to 'missed'
             if ($status === 'Closed') {
                 $reservationModel->where('evnt_id', $eventId)
-                                 ->where('status', 'reserved')
-                                 ->set(['status' => 'missed'])
-                                 ->update();
+                    ->where('status', 'reserved')
+                    ->set(['status' => 'missed'])
+                    ->update();
             }
             return $this->response->setJSON(['status' => 'success', 'message' => 'Registration status updated successfully.']);
         } else {
@@ -1050,7 +1152,6 @@ class AdminController extends BaseController
             'users' => $processedUsers
         ]);
     }
-
 
     public function getUserReservationsAndDetails()
     {
