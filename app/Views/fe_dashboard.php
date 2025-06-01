@@ -291,6 +291,20 @@
     </section>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
+        // Simple client-side search filter for cards (if needed, otherwise backend search)
+        document.getElementById('searchbar-input').addEventListener('keyup', function() {
+            const searchText = this.value.toLowerCase();
+            const cards = document.querySelectorAll('.swiper-slide');
+            cards.forEach(card => {
+                const eventName = card.querySelector('.card-content h3').textContent.toLowerCase();
+                const eventDate = card.querySelector('.card-content .date').textContent.toLowerCase();
+                if (eventName.includes(searchText) || eventDate.includes(searchText)) {
+                    card.style.display = ''; // Show
+                } else {
+                    card.style.display = 'none'; // Hide
+                }
+            });
+        });
         document.addEventListener("DOMContentLoaded", function() {
             const dynamicEvents = <?= json_encode($events) ?>; // These are already filtered by registration_status === 'Open'
             const allEventSlotsForCalendar = <?= json_encode($allEventSlotsForCalendar) ?>;

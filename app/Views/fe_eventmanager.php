@@ -13,6 +13,10 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <style>
         /* Basic styling for status text colors */
+        body {
+            overflow: hidden;
+        }
+
         .status-upcoming {
             color: #0d6efd;
             /* Bootstrap primary blue */
@@ -103,6 +107,15 @@
                 margin-left: auto;
             }
         }
+
+        #figures-container {
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+            width: 100%;
+            padding-top: 3em;
+            padding-bottom: 3em;
+        }
     </style>
 </head>
 
@@ -174,9 +187,9 @@
                             <?php if ($event['type'] === 'event_slot'): // Only display individual event slots 
                             ?>
                                 <a href="<?= base_url('AdminController/viewVenue/' . ($event['main_event_identifier'] ?? '') . '?id=' . ($event['id'] ?? '')) ?>"
-                                class="list-group-item list-group-item-action event-item"
-                                data-status="<?= esc(strtolower($event['status'])) ?>"
-                                data-event-id="<?= esc($event['event_id']) ?>">
+                                    class="list-group-item list-group-item-action event-item"
+                                    data-status="<?= esc(strtolower($event['status'])) ?>"
+                                    data-event-id="<?= esc($event['event_id']) ?>">
                                     <div id="reservation-list-content-p1">
                                         <h5 id="res-date-desc">
                                             <?= esc($event['date_display']) ?>
@@ -208,6 +221,107 @@
 </body>
 
 <script>
+    function initializeEventManager() {
+        const statusBtns = document.querySelectorAll('.status-btn');
+        const slider = document.querySelector('.slider-indicator');
+        const eventItems = document.querySelectorAll('.event-item'); // All individual event list items
+
+        // Function to update slider position
+        function updateSliderPosition(selectedButton) {
+            const container = selectedButton.closest('.reserve-status');
+            if (!container) return;
+
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = selectedButton.getBoundingClientRect();
+
+            slider.style.width = `${btnRect.width}px`;
+            slider.style.transform = `translateX(${btnRect.left - containerRect.left}px)`;
+        }
+
+        // Function to filter events based on status
+        function filterEvents(filterStatus) {
+            eventItems.forEach(item => {
+                const itemStatus = item.getAttribute('data-status');
+                // Check if the item matches the current search query AND the filter status
+                const isMatchingSearch = item.style.display !== 'none'; // Assumes search filter runs first
+                if ((filterStatus === 'all' || itemStatus === filterStatus) && isMatchingSearch) {
+                    item.style.display = 'flex'; // Show item
+                } else {
+                    item.style.display = 'none'; // Hide item
+                }
+            });
+        }
+
+        // Set initial slider position to 'All' and apply 'All' filter
+        const initialSelectedBtn = document.querySelector('.status-btn.all');
+        if (initialSelectedBtn) {
+            statusBtns.forEach(b => b.classList.remove('selected'));
+            initialSelectedBtn.classList.add('selected');
+            updateSliderPosition(initialSelectedBtn);
+            // No need to call filterEvents('all') here, as search will handle initial display
+        }
+
+        document.getElementById('btn-create-event').addEventListener('click', function() {
+            window.location.href = '<?= base_url('AdminController/viewCreate') ?>';
+        });
+
+        statusBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                statusBtns.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+
+                updateSliderPosition(btn);
+
+                const filterStatus = btn.classList.contains('all') ? 'all' : btn.classList[1];
+                applyFilters(); // Call unified filter function
+            });
+        });
+
+        // Unified function to apply both search and status filters
+        function applyFilters() {
+            const searchText = document.getElementById('search-input').value.toLowerCase();
+            const currentSelectedStatusBtn = document.querySelector('.status-btn.selected');
+            const filterStatus = currentSelectedStatusBtn.classList.contains('all') ? 'all' : currentSelectedStatusBtn.classList[1];
+
+            eventItems.forEach(item => {
+                const eventName = item.querySelector('#res-event-desc').textContent.toLowerCase();
+                const eventId = item.getAttribute('data-event-id').toLowerCase();
+                const itemStatus = item.getAttribute('data-status');
+
+                const matchesSearch = eventName.includes(searchText) || eventId.includes(searchText);
+                const matchesStatus = (filterStatus === 'all' || itemStatus === filterStatus);
+
+                if (matchesSearch && matchesStatus) {
+                    item.style.display = 'flex'; // Show item
+                } else {
+                    item.style.display = 'none'; // Hide item
+                }
+            });
+        }
+
+        // Search functionality (client-side filter)
+        document.getElementById('search-input').addEventListener('keyup', applyFilters);
+
+        // Initial filter application when the page loads
+        applyFilters();
+    }
+
+    document.addEventListener("DOMContentLoaded", initializeEventManager);
+
+    // Polyfills for older browsers if needed
+    if (!Element.prototype.matches) {
+        Element.prototype.matches = Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+    }
+    if (!Element.prototype.closest) {
+        Element.prototype.closest = function(s) {
+            var el = this;
+            do {
+                if (el.matches(s)) return el;
+                el = el.parentElement || el.parentNode;
+            } while (el !== null && el.nodeType === 1);
+            return null;
+        };
+    }
     function initializeEventManager() {
         const statusBtns = document.querySelectorAll('.status-btn');
         const slider = document.querySelector('.slider-indicator');
