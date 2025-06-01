@@ -7,6 +7,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="<?= base_url('public/css/images/web-logo.svg') ?>" type="image/svg">
     <link rel="stylesheet" href="<?= base_url('public/css/account.css') ?>">
+    <style>
+        #logout-btn {
+            padding: 1em;
+            border: none;
+            background-color: #8e0013;
+            font-size: 0.8rem;
+            padding:1.2em 4em;
+            color: aliceblue;
+        }
+        #btn-container{
+            height:fit-content;
+            justify-content: start;
+            align-items:start;
+            text-align:start;
+            text-decoration: none;
+            padding:2em;
+        }
+    </style>
 </head>
 
 <body>
@@ -83,7 +101,9 @@
                     </div>
                 </button>
             </div>
-            <a id="logout-btn" href="<?= base_url('AccountController/login') ?>">Logout</a>
+            <div id="btn-container">
+                <a id="logout-btn" href="<?= base_url('AccountController/login') ?>">Logout</a>
+            </div>
         </section>
     </section>
     <script>

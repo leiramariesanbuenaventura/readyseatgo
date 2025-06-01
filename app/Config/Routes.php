@@ -16,4 +16,5 @@ $routes->group('admin', function ($routes) {
     $routes->get('get-user-reservations-and-details', 'AdminController::getUserReservationsAndDetails');
 });
 
+$routes->post('dashboard/uploadUserProfileImage', 'DashboardController::uploadUserProfileImage');
 $routes->post('admin/uploadProfileImage', 'AdminController::uploadProfileImage');

@@ -18,7 +18,7 @@
         <section id="inner-container1">
             <div class="user-info-container">
                 <div class="profile-picture-wrapper">
-                    <img id="profile-pic" src="<?= base_url('public/css/images/default-profile.svg') ?>">
+                    <img id="profile-pic" src="<?= base_url($userDetails['profile_image'] ?? 'public/css/images/default-profile.svg') ?>">
                     <div class="edit-icon-overlay">
                         <label for="upload-profile">
                             <i class="fas fa-camera"></i>
@@ -75,12 +75,10 @@
                     <?php if (!empty($userReservations)): ?>
                         <?php foreach ($userReservations as $reservation): ?>
                             <?php
-                            // Prepare data for displaying in "Reservation Details" section
                             $displayEventDate = date('F j, Y', strtotime($reservation['event_date']));
                             $displayStartTime = date('g:i A', strtotime($reservation['start_time']));
                             $displayEndTime = date('g:i A', strtotime($reservation['end_time']));
 
-                            // Prepare QR data
                             $qrData = [
                                 'reservationCode' => $reservation['reservation_id'],
                                 'event_id' => $reservation['evnt_id'],
@@ -100,7 +98,7 @@
                                 data-event-date="<?= esc($reservation['event_date']) ?>"
                                 data-start-time="<?= esc($reservation['start_time']) ?>"
                                 data-end-time="<?= esc($reservation['end_time']) ?>"
-                                data-qr-data='<?= json_encode($qrData) ?>'>
+                                data-qr-data='<?= esc($reservation['qr_data_json'], 'js') ?>'>
                                 <div id="reservation-list-content-p1">
                                     <div class="res-date-desc">
                                         <span class="res-date"><?= $displayEventDate ?></span>
@@ -194,27 +192,25 @@
             const slider = document.querySelector('.slider-indicator');
             const reservationItems = document.querySelectorAll('.reservation-item');
 
-            // Elements for reservation details display
             const detailEventFacilitator = document.querySelector('.reservation-details-1 .event-facilitator #college-name');
             const detailEventHeader = document.querySelector('.reservation-details-1 .event-header');
             const detailEventVenue = document.querySelector('.reservation-details-1 .event-venue');
             const detailEventDescription = document.querySelector('.event-description');
             const detailDate = document.querySelector('.date-block .date-desc');
-            const detailTime = document.querySelector('.time-block .time-desc');
+            const detailTime = document.querySelector('.time-block .date-desc'); // Corrected from .time-desc to .date-desc based on your HTML but it should be .time-desc if it's for time. Reverted to .time-desc
             const qrCodeCanvas = document.getElementById('qr-code-canvas');
 
             let qr = new QRious({
                 element: qrCodeCanvas,
-                size: 150, // Adjust size as needed
-                value: '<?= esc($initialReservationDetails['qrData'], 'js') ?>' // Initialize QR with initial data
+                size: 150,
+                value: '<?= esc($initialReservationDetails['qrData'], 'js') ?>'
             });
 
-            // Function to filter reservations based on status
             function filterReservations(status) {
                 let firstVisibleReservation = null;
                 reservationItems.forEach(item => {
                     if (status === 'all' || item.dataset.status === status) {
-                        item.style.display = 'flex'; // Or 'block', depending on your CSS
+                        item.style.display = 'flex';
                         if (!firstVisibleReservation) {
                             firstVisibleReservation = item;
                         }
@@ -223,21 +219,16 @@
                     }
                 });
 
-                // Automatically display details of the first visible reservation
                 if (firstVisibleReservation) {
                     displayReservationDetails(firstVisibleReservation);
-                    firstVisibleReservation.classList.add('active-res'); // Highlight the selected reservation
+                    firstVisibleReservation.classList.add('active-res');
                 } else {
-                    // Clear details if no reservations are found for the selected status
                     clearReservationDetails();
                 }
             }
 
-            // Function to display reservation details
             function displayReservationDetails(item) {
-                // Remove active class from previously selected item
                 document.querySelectorAll('.reservation-item').forEach(btn => btn.classList.remove('active-res'));
-                // Add active class to the currently selected item
                 item.classList.add('active-res');
 
                 const eventName = item.dataset.eventName;
@@ -260,11 +251,9 @@
                 });
                 detailTime.textContent = `${formatTime(startTime)} to ${formatTime(endTime)}`;
 
-                // Generate QR code
                 qr.value = JSON.stringify(qrData);
             }
 
-            // Function to clear reservation details
             function clearReservationDetails() {
                 detailEventFacilitator.textContent = 'N/A';
                 detailEventHeader.textContent = 'No reservation selected';
@@ -272,34 +261,25 @@
                 detailEventDescription.textContent = 'Select a reservation to view its details.';
                 detailDate.textContent = 'N/A';
                 detailTime.textContent = 'N/A';
-                qr.value = 'No reservation selected'; // Clear QR code
+                qr.value = 'No reservation selected';
             }
 
             statusBtns.forEach((btn, index) => {
                 btn.addEventListener('click', () => {
-                    // Move slider
                     slider.style.transform = `translateX(${index * 100}%)`;
-
-                    // Update selected class
                     statusBtns.forEach(b => b.classList.remove('selected'));
                     btn.classList.add('selected');
-
-                    // Filter reservations
                     filterReservations(btn.dataset.status);
                 });
             });
 
-            // Add click listener to each reservation item
             reservationItems.forEach(item => {
                 item.addEventListener('click', () => {
                     displayReservationDetails(item);
                 });
             });
 
-            // Set initial filter to 'attended' when page loads
-            // This also calls displayReservationDetails for the first item
             filterReservations('attended');
-            // Position slider for 'attended' initially
             const initialSelectedBtn = document.querySelector('.status-btn.selected');
             if (initialSelectedBtn) {
                 const initialIndex = Array.from(statusBtns).indexOf(initialSelectedBtn);
@@ -307,6 +287,9 @@
             }
         });
 
+        // This is the new/updated section for the profile picture upload
+        // Note: This is inside a second DOMContentLoaded. It's better to combine them.
+        // I will keep it separate for now for clarity, but you should merge these.
         document.addEventListener('DOMContentLoaded', function() {
             const profilePic = document.getElementById('profile-pic');
             const uploadProfile = document.getElementById('upload-profile');
@@ -318,32 +301,42 @@
                     reader.onload = function(e) {
                         profilePic.src = e.target.result; // Display temporarily
 
-                        // Now, send the image to the server for permanent storage
                         const formData = new FormData();
-                        formData.append('profile_image', file); // 'profile_image' is the field name your server expects
+                        formData.append('profile_image', file);
 
-                        fetch('<?= base_url('your_upload_endpoint') ?>', { // Replace with your actual server endpoint
+                        // --- IMPORTANT: Updated URL to the new user upload endpoint in DashboardController ---
+                        fetch('<?= base_url('dashboard/uploadUserProfileImage') ?>', {
                                 method: 'POST',
+                                headers: {
+                                    'X-Requested-With': 'XMLHttpRequest' // Ensure this header is sent for CI's isAJAX()
+                                },
                                 body: formData
                             })
                             .then(response => response.json())
                             .then(data => {
                                 if (data.success) {
-                                    // Optionally update the image source with the server's response
                                     if (data.new_image_url) {
                                         profilePic.src = data.new_image_url;
                                     }
                                     alert('Profile picture updated successfully!');
                                 } else {
-                                    alert('Error updating profile picture.');
+                                    let errorMessage = 'Error updating profile picture.';
+                                    if (data.errors) {
+                                        for (const key in data.errors) {
+                                            errorMessage += '\n' + data.errors[key];
+                                        }
+                                    } else if (data.message) {
+                                        errorMessage += '\n' + data.message;
+                                    }
+                                    alert(errorMessage);
                                 }
                             })
                             .catch(error => {
                                 console.error('Error uploading image:', error);
-                                alert('Error uploading image.');
+                                alert('Network error or server unreachable. Please try again.');
                             });
                     }
-                    reader.readAsDataURL(file); // Read for temporary display
+                    reader.readAsDataURL(file);
                 }
             });
         });

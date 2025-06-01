@@ -147,6 +147,7 @@ body {
 }
 #inner-container1 {
   max-width: 42%;
+  flex-direction: column;
 }
 #reservation-list-group {
   width: 100%;
@@ -294,7 +295,6 @@ body {
 }
 #logout-btn {
   padding: 1em;
-  margin-top: 1em;
   padding-left: 7em;
   padding-right: 7em;
   border-radius: 10px;

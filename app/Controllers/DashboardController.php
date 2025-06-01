@@ -9,6 +9,7 @@ use App\Models\AlumniModel;
 use App\Models\VisitorsModel;
 use App\Models\LoginModel;
 use CodeIgniter\I18n\Time;
+use CodeIgniter\Files\File;
 
 class DashboardController extends BaseController
 {
@@ -18,6 +19,7 @@ class DashboardController extends BaseController
     protected AlumniModel $alumniModel;
     protected VisitorsModel $visitorsModel;
     protected LoginModel $loginModel;
+    protected $session;
 
     public function __construct()
     {
@@ -28,6 +30,7 @@ class DashboardController extends BaseController
         $this->alumniModel = new AlumniModel();
         $this->visitorsModel = new VisitorsModel();
         $this->loginModel = new LoginModel();
+        $this->session = \Config\Services::session();
     }
 
     private function getEventDataForAttendeeDashboard(): array
@@ -254,8 +257,8 @@ class DashboardController extends BaseController
                 // Check if the current user has already reserved for *any* slot within this main event
                 if ($loggedInUsername) {
                     $userExistingReservation = $this->reservationModel->where('username', $loggedInUsername)
-                                                                        ->whereIn('evnt_id', array_column($eventSlots, 'id')) // Check against all slots of this main event
-                                                                        ->first();
+                        ->whereIn('evnt_id', array_column($eventSlots, 'id')) // Check against all slots of this main event
+                        ->first();
                     if ($userExistingReservation) {
                         $hasUserReservedCurrentEvent = true;
                         $currentUserReservedSeat = $userExistingReservation['seat_num'];
@@ -705,6 +708,24 @@ class DashboardController extends BaseController
                 }
 
                 if (!empty($userReservations)) {
+                    usort($userReservations, function ($a, $b) use ($now) {
+                        $statusOrder = ['upcoming' => 1, 'ongoing' => 2, 'attended' => 3, 'missed' => 4];
+                        $a_status_val = $statusOrder[strtolower($a['display_status'])] ?? 99;
+                        $b_status_val = $statusOrder[strtolower($b['display_status'])] ?? 99;
+
+                        if ($a_status_val === $b_status_val) {
+                            $a_event_datetime = Time::parse($a['event_date'] . ' ' . $a['start_time'], env('app.timezone', 'Asia/Manila'));
+                            $b_event_datetime = Time::parse($b['event_date'] . ' ' . $b['start_time'], env('app.timezone', 'Asia/Manila'));
+
+                            if ($a_status_val <= 2) {
+                                return $a_event_datetime->getTimestamp() - $b_event_datetime->getTimestamp();
+                            } else {
+                                return $b_event_datetime->getTimestamp() - $a_event_datetime->getTimestamp();
+                            }
+                        }
+                        return $a_status_val - $b_status_val;
+                    });
+
                     $firstReservation = $userReservations[0];
                     $initialReservationDetails['event_date'] = date('F j, Y', strtotime($firstReservation['event_date']));
                     $initialReservationDetails['start_time'] = date('g:i A', strtotime($firstReservation['start_time']));
@@ -730,6 +751,119 @@ class DashboardController extends BaseController
             "initialReservationDetails" => $initialReservationDetails,
         ];
         return view('fe_account', $details);
+    }
+
+    // --- NEW METHOD FOR USER PROFILE PICTURE UPLOAD (MOVED FROM AccountController) ---
+    public function uploadUserProfileImage()
+    {
+        $response = [
+            'success' => false,
+            'message' => 'An unknown error occurred.',
+            'errors' => []
+        ];
+
+        if (!$this->request->isAJAX()) {
+            log_message('error', 'Upload User Profile Image: Not an AJAX request.');
+            $response['message'] = 'Method Not Allowed (Not an AJAX request).';
+            return $this->response->setStatusCode(405)->setJSON($response);
+        }
+
+        $validationRule = [
+            'profile_image' => [
+                'label' => 'Profile Image',
+                'rules' => 'uploaded[profile_image]|max_size[profile_image,2048]|is_image[profile_image]|mime_in[profile_image,image/jpg,image/jpeg,image/png,image/gif]',
+                'errors' => [
+                    'uploaded' => 'Please upload a profile image.',
+                    'max_size' => 'The image file is too large (max 2MB).',
+                    'is_image' => 'The uploaded file is not a valid image.',
+                    'mime_in' => 'Only JPG, JPEG, PNG, and GIF images are allowed.',
+                ],
+            ],
+        ];
+
+        if (!$this->validate($validationRule)) {
+            $validationErrors = $this->validator->getErrors();
+            log_message('error', 'Upload User Profile Image: Validation failed: ' . json_encode($validationErrors));
+            $response['message'] = 'Validation failed.';
+            $response['errors'] = $validationErrors;
+            return $this->response->setJSON($response);
+        }
+
+        $img = $this->request->getFile('profile_image');
+
+        if ($img->isValid() && !$img->hasMoved()) {
+            $newName = $img->getRandomName();
+            $uploadPath = FCPATH . 'public/uploads/profile_images/';
+
+            if (!is_dir($uploadPath)) {
+                log_message('info', 'Upload User Profile Image: Creating upload directory: ' . $uploadPath);
+                if (!mkdir($uploadPath, 0777, true)) {
+                    log_message('error', 'Upload User Profile Image: Failed to create directory: ' . $uploadPath);
+                    $response['message'] = 'Failed to create upload directory. Check permissions.';
+                    return $this->response->setJSON($response);
+                }
+            }
+
+            try {
+                $img->move($uploadPath, $newName);
+            } catch (\Exception $e) {
+                log_message('error', 'Upload User Profile Image: File move failed: ' . $e->getMessage());
+                $response['message'] = 'Failed to move uploaded file. Check directory permissions.';
+                return $this->response->setJSON($response);
+            }
+
+            $publicFilePath = 'public/uploads/profile_images/' . $newName;
+
+            $userId = $this->session->get('user_id'); // Get the logged-in user's ID
+
+            if ($userId) {
+                $currentUser = $this->loginModel->find($userId); // Use $this->loginModel
+
+                if ($currentUser && !empty($currentUser['profile_image']) && $currentUser['profile_image'] !== 'public/css/images/default-profile.svg') {
+                    $oldImagePath = FCPATH . $currentUser['profile_image'];
+                    if (file_exists($oldImagePath) && is_file($oldImagePath)) {
+                        try {
+                            unlink($oldImagePath);
+                            log_message('info', 'Upload User Profile Image: Deleted old image: ' . $oldImagePath);
+                        } catch (\Exception $e) {
+                            log_message('error', 'Upload User Profile Image: Failed to delete old image: ' . $e->getMessage());
+                        }
+                    }
+                }
+
+                try {
+                    $this->loginModel->update($userId, ['profile_image' => $publicFilePath]); // Use $this->loginModel
+                    log_message('info', 'Upload User Profile Image: Database updated for user ID: ' . $userId . ' with path: ' . $publicFilePath);
+
+                    $sessionData = $this->session->get();
+                    $sessionData['profile_image'] = $publicFilePath;
+                    $this->session->set($sessionData);
+
+                    $response['success'] = true;
+                    $response['message'] = 'Profile picture uploaded successfully!';
+                    $response['new_image_url'] = base_url($publicFilePath);
+                    return $this->response->setJSON($response);
+                } catch (\Exception $e) {
+                    log_message('error', 'Upload User Profile Image: Database update failed: ' . $e->getMessage());
+                    $response['message'] = 'Failed to update database with new image path.';
+                    if (file_exists($uploadPath . $newName)) {
+                        unlink($uploadPath . $newName);
+                        log_message('info', 'Upload User Profile Image: Deleted new image due to DB error: ' . $uploadPath . $newName);
+                    }
+                    return $this->response->setJSON($response);
+                }
+            } else {
+                log_message('error', 'Upload User Profile Image: User not logged in (session ID missing).');
+                $response['message'] = 'User not logged in or session ID missing.';
+                return $this->response->setJSON($response);
+            }
+        } else {
+            $errorString = $img->getErrorString();
+            $errorCode = $img->getError();
+            log_message('error', 'Upload User Profile Image: File upload issues: ' . $errorString . ' (Code: ' . $errorCode . ')');
+            $response['message'] = 'File upload failed: ' . $errorString . '.';
+            return $this->response->setJSON($response);
+        }
     }
 
     private function generateEventSelectorOptions(array $events, ?string $currentMainEventIdentifier): array
