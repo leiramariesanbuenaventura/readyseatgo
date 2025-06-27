@@ -57,7 +57,7 @@
                 </div>
             </div>
 
-            <div class="list-group" id="reservation-list-group">
+             <div class="list-group" id="reservation-list-group">
                 <button type="button" class="list-group-item list-group-item-action" id="list-group-item">
                     <div id="reservation-list-content-p1">
                         <div class="res-date-desc">
@@ -79,7 +79,7 @@
                             <span class="res-time">4:00pm to 7:00pm</span>
                             <span class="res-status">ONGOING</span>
                         </div>
-                        <h5 id="res-event-desc">SHE++ Masterclass</h5>
+                        <h5 id="res-event-desc">Ikabod</h5>
                     </div>
                     <div id="reservation-list-content-p2">
                         <h5 id="res-venue-lbl">Venue at</h5>
@@ -93,7 +93,7 @@
                             <span class="res-time">4:00pm to 7:00pm</span>
                             <span class="res-status">ONGOING</span>
                         </div>
-                        <h5 id="res-event-desc">SHE++ Masterclass</h5>
+                        <h5 id="res-event-desc">CCIS Recognition Day</h5>
                     </div>
                     <div id="reservation-list-content-p2">
                         <h5 id="res-venue-lbl">Venue at</h5>

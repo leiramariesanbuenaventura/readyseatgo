@@ -4,6 +4,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=0.9">
     <link rel="icon" href="<?= base_url('public/css/images/web-logo.svg') ?>" type="image/svg">
     <link rel="stylesheet" href="<?= base_url('public/css/accountcontrol.css') ?>">
+    <style>
+        .container-1 {
+            display: flex;
+            flex: 1;
+            width: 100%;
+            flex-direction: column;
+            padding-left: 4em;
+            /* padding-right: 5em; */
+        }
+
+        .container-2 {
+            display: flex;
+            flex: 1;
+            width: 100%;
+            flex-direction: column;
+            padding-right: 4em;
+        }
+
+        #useraccount-section {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 3em;
+            padding-top: 6em;
+        }
+
+        .title-lbl {
+            font-size: 3.5rem;
+            font-family: metropolis-extrabold;
+            color: aliceblue;
+        }
+        .event-name{
+            width:100%;
+            text-align: left;
+            align-items: left;
+        }
+    </style>
 </head>
 
 <body>

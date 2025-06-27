@@ -95,52 +95,43 @@
                         </div>
     
                         <!-- Progress Item 3 -->
-                        <div class="progress-item3">
-                            <h2 class="item-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
-                                    How do I pay my balance?
-                                </button>
-                            </h2>
-    
-                            <!-- Progress Item Body 3 -->
-                            <div id="flush-collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordion-container">
-                                <div class="item-body">
-                                    <h2 id="step-head">Attending a paid event?</h2>
-                                    <h4 id="step-desc">Simply follow these steps for payment:<br>
-                                        Reserve a seat -> Timer Starts<br>
-                                        After making a reservation, a timer will begin for the payment deadline. 
-                                        You are required to pay within the specified time-frame. 
-                                        If the payment is not completed, the seat will only be partially held and may be released.
-                                        
-                                        <br>Pay upfront -> Cashier will verify 
-                                        -> Get the OTP code -> Enter the OTP code <br>
-                                        After entering the OTP code, the seat will be completely reserved and your ticket will be sent in your email
-                                    </h4>
-                                </div>
-                            </div>
-                        </div>
-    
-                        <!-- Progress Item 4 -->
-                        <div class="progress-item4">
-                            <h2 class="item-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
-                                    Forgot your password?
-                                </button>
-                            </h2>
-    
-                            <!-- Progress Item Body 4 -->
-                            <div id="flush-collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordion-container">
-                                <div class="item-body">
-                                    <h2 id="step-head">Password Reset</h2>
-                                    <h4 id="step-desc">
-                                        Logout -> Click the 'forgot password' option in login.
-                                        You will be prompted to answer some security questions to be able to create a new password
-                                    </h4>
-                                </div>
+                    <div class="progress-item3">
+                        <h2 class="item-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+                            What if I'm late for my reservation or don't show up?
+                            </button>
+                        </h2>
+
+                        <!-- Progress Item Body 3 -->
+                        <div id="flush-collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordion-container">
+                            <div class="item-body">
+                                <h2 id="step-head">Attendance is a must</h2>
+                                <h4 id="step-desc">Make sure to attend<br>
+                                If you are late for your reservation or do not show up, your reserved seat will unfortunately be forfeited. Due to the non-cancellable nature of our seat reservations, we are unable to offer refunds or rebooking for missed reservations.                                </h4>
                             </div>
                         </div>
                     </div>
-                    <!-- END ACCORDION TEMPLATE -->
+
+                    <!-- Progress Item 4 -->
+                    <div class="progress-item4">
+                        <h2 class="item-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+                                How do I change my seat reservation?
+                            </button>
+                        </h2>
+
+                        <!-- Progress Item Body 4 -->
+                        <div id="flush-collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordion-container">
+                            <div class="item-body">
+                                <h2 id="step-head">Non-cancellable transaction</h2>
+                                <h4 id="step-desc">
+                                    Once the seat is reserved, the attendee cannot cancel the ongoing reservation anymore. Verifying the reservation details is encouraged.
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- END ACCORDION TEMPLATE -->
                 </div>
         </div>
     </section>
