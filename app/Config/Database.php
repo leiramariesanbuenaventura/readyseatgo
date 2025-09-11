@@ -26,10 +26,10 @@ class Database extends Config
      */
     public array $default = [
         'DSN'          => '',
-        'hostname'     => 'localhost',
-        'username'     => 'root',
-        'password'     => '',
-        'database'     => 'readyseatgo',
+        'hostname' => 'mydb-instance.c67u2mko.ap-southeast-2.rds.amazonaws.com',
+        'username'     => 'admin',
+        'password'     => 'aYVb2DH6H1NlxuwRmnil',
+        'database'     => 'ready-seat-go',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',
         'pConnect'     => false,
